@@ -70,6 +70,10 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
       this.setFlashEnabled(args, callbackContext);
       return true;
     }
+    if (action.equals("setPreviewMirrored")) {
+      this.setPreviewMirrored(args, callbackContext);
+      return true;
+    }
     if (action.equals("startCamera")) {
       this.startCamera(callbackContext);
       return true;
@@ -460,6 +464,10 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
       this.isFlashAvailable(callbackContext);
       return true;
     }
+    if (action.equals("isPreviewMirrored")) {
+      this.isPreviewMirrored(callbackContext);
+      return true;
+    }
     if (action.equals("isCloseSessionOnResultEnabled")) {
       this.isCloseSessionOnResultEnabled(callbackContext);
       return true;
@@ -844,6 +852,16 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
 
     this.cordova.getActivity().runOnUiThread(() -> {
       barkoderView.setFlashEnabled(enabled);
+    });
+
+    callbackContext.success();
+  }
+
+  private void setPreviewMirrored(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean enabled = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.setPreviewMirrored(enabled);
     });
 
     callbackContext.success();
@@ -1962,6 +1980,12 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
   private void isFlashAvailable(CallbackContext callbackContext) {
     this.cordova.getActivity().runOnUiThread(() -> {
       barkoderView.isFlashAvailable(value -> callbackContext.success(String.valueOf(value)));
+    });
+  }
+
+  private void isPreviewMirrored(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.isPreviewMirrored()));
     });
   }
 

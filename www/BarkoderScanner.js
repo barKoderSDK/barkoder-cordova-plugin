@@ -47,6 +47,16 @@ exports.setFlashEnabled = function (enabled, success, error) {
   exec(success, error, barkoderScanner, "setFlashEnabled", [enabled]);
 };
 
+/**
+ * Controls whether the front camera preview is horizontally mirrored.
+ * @param {*} enabled - Set to true to mirror the preview, false to disable mirroring.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setPreviewMirrored = function (enabled, success, error) {
+  exec(success, error, barkoderScanner, "setPreviewMirrored", [enabled]);
+};
+
 exports.startCamera = function (success, error) {
   exec(success, error, barkoderScanner, "startCamera", []);
 };
@@ -1108,6 +1118,15 @@ exports.setPowerSavingMode = function (powerSavingMode, success, error) {
  */
 exports.isFlashAvailable = function (success, error) {
   exec(success, error, barkoderScanner, "isFlashAvailable", []);
+};
+
+/**
+ * Retrieves whether the front camera preview is horizontally mirrored.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.isPreviewMirrored = function (success, error) {
+  exec(success, error, barkoderScanner, "isPreviewMirrored", []);
 };
 
 exports.isCloseSessionOnResultEnabled = function (success, error) {

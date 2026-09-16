@@ -364,8 +364,8 @@ export class GeneralSettings {
   maximumResultsCount?: number;
   multicodeCachingDuration?: number;
   multicodeCachingEnabled?: boolean;
-  upcEanDeblur?: number;
-  enableMisshaped1D?: number;
+  upcEanDeblur?: boolean;
+  enableMisshaped1D?: boolean;
   matchFilter?: string;
   returnOnlyMatchedResults?: boolean;
 

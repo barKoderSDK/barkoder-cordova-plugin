@@ -12,6 +12,7 @@
 - (void)registerWithLicenseKey:(CDVInvokedUrlCommand*)command;
 - (void)setZoomFactor:(CDVInvokedUrlCommand*)command;
 - (void)setFlashEnabled:(CDVInvokedUrlCommand*)command;
+- (void)setPreviewMirrored:(CDVInvokedUrlCommand*)command;
 - (void)startCamera:(CDVInvokedUrlCommand*)command;
 - (void)startScanning:(CDVInvokedUrlCommand*)command;
 - (void)stopScanning:(CDVInvokedUrlCommand*)command;
@@ -108,6 +109,7 @@
 - (void)setPowerSavingMode:(CDVInvokedUrlCommand *)command;
 
 - (void)isFlashAvailable:(CDVInvokedUrlCommand*)command;
+- (void)isPreviewMirrored:(CDVInvokedUrlCommand*)command;
 - (void)isCloseSessionOnResultEnabled:(CDVInvokedUrlCommand*)command;
 - (void)isImageResultEnabled:(CDVInvokedUrlCommand*)command;
 - (void)isLocationInImageResultEnabled:(CDVInvokedUrlCommand*)command;
@@ -320,6 +322,13 @@ CDVPluginResult* pluginResult = nil;
     BOOL enabled = [[command.arguments objectAtIndex:0] boolValue];
     [barkoderView setFlash:enabled];
     
+    [self callbackSuccess:command];
+}
+
+- (void)setPreviewMirrored:(CDVInvokedUrlCommand*)command {
+    BOOL enabled = [[command.arguments objectAtIndex:0] boolValue];
+    barkoderView.previewMirrored = enabled;
+
     [self callbackSuccess:command];
 }
 
@@ -1451,6 +1460,10 @@ CDVPluginResult* pluginResult = nil;
     [barkoderView isFlashAvailable:^(BOOL flashAvailable) {
         [self callbackSuccessBoolean:command boolean:flashAvailable];
     }];
+}
+
+- (void)isPreviewMirrored:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.previewMirrored];
 }
 
 - (void)isCloseSessionOnResultEnabled:(CDVInvokedUrlCommand *)command {
