@@ -52,6 +52,10 @@
 - (void)setMaximumResultsCount:(CDVInvokedUrlCommand*)command;
 - (void)setBarcodeThumbnailOnResultEnabled:(CDVInvokedUrlCommand*)command;
 - (void)setThresholdBetweenDuplicatesScans:(CDVInvokedUrlCommand*)command;
+- (void)setResultConfirmationCount:(CDVInvokedUrlCommand*)command;
+- (void)setResultConfirmationTimeoutMs:(CDVInvokedUrlCommand*)command;
+- (void)setResultConfirmationMinDurationMs:(CDVInvokedUrlCommand*)command;
+- (void)setResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command;
 - (void)setUpcEanDeblurEnabled:(CDVInvokedUrlCommand*)command;
 - (void)setMisshaped1DEnabled:(CDVInvokedUrlCommand*)command;
 - (void)setEnableVINRestrictions:(CDVInvokedUrlCommand*)command;
@@ -70,6 +74,7 @@
 - (void)setScanningIndicatorAnimation:(CDVInvokedUrlCommand *)command;
 - (void)setScanningIndicatorAlwaysVisible:(CDVInvokedUrlCommand *)command;
 - (void)setDynamicExposure:(CDVInvokedUrlCommand *)command;
+- (void)setExposureCompensationSequence:(CDVInvokedUrlCommand *)command;
 - (void)setCentricFocusAndExposure:(CDVInvokedUrlCommand *)command;
 - (void)setEnableComposite:(CDVInvokedUrlCommand *)command;
 - (void)setVideoStabilization:(CDVInvokedUrlCommand *)command;
@@ -144,6 +149,10 @@
 - (void)isMisshaped1DEnabled:(CDVInvokedUrlCommand*)command;
 - (void)isBarcodeThumbnailOnResultEnabled:(CDVInvokedUrlCommand*)command;
 - (void)getThresholdBetweenDuplicatesScans:(CDVInvokedUrlCommand*)command;
+- (void)getResultConfirmationCount:(CDVInvokedUrlCommand*)command;
+- (void)getResultConfirmationTimeoutMs:(CDVInvokedUrlCommand*)command;
+- (void)getResultConfirmationMinDurationMs:(CDVInvokedUrlCommand*)command;
+- (void)getResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command;
 - (void)isVINRestrictionsEnabled:(CDVInvokedUrlCommand*)command;
 - (void)getBarkoderResolution:(CDVInvokedUrlCommand*)command;
 - (void)getRoiCenterMark:(CDVInvokedUrlCommand*)command;
@@ -217,6 +226,24 @@ typedef NS_ENUM(NSInteger, BarkoderErrors) {
 
 // BarkoderResult delegate
 @interface BarkoderScanner() <BarkoderResultDelegate>
+
+@end
+
+// Result delegate of one scanImage call, so that call gets its own result
+// and camera scanning (startScanning) keeps its callback
+@interface BarkoderImageScanResultDelegate : NSObject <BarkoderResultDelegate>
+
+@property (nonatomic, copy) void (^completion)(NSArray<DecoderResult *> * _Nonnull decoderResults, NSArray<UIImage *> * _Nullable thumbnails, UIImage * _Nullable image);
+
+@end
+
+@implementation BarkoderImageScanResultDelegate
+
+- (void)scanningFinished:(NSArray<DecoderResult *> * _Nonnull)decoderResults thumbnails:(NSArray<UIImage *> * _Nullable)thumbnails image:(UIImage * _Nullable)image {
+    if (self.completion) {
+        self.completion(decoderResults, thumbnails, image);
+    }
+}
 
 @end
 
@@ -393,9 +420,7 @@ CDVPluginResult* pluginResult = nil;
 
 - (void)scanImage:(CDVInvokedUrlCommand*)command {
   //    dispatch_async(dispatch_get_main_queue(), ^{
-  
-  resultCallbackId = command.callbackId;
-  
+
   NSString* base64Image = [command.arguments objectAtIndex:0];
   
   if (!base64Image || ![base64Image isKindOfClass:[NSString class]]) {
@@ -416,7 +441,15 @@ CDVPluginResult* pluginResult = nil;
     return;
   }
   
-  [BarkoderHelper scanImage:image bkdConfig:barkoderView.config resultDelegate:self];
+  // The helper holds the delegate until it reports the result
+  BarkoderImageScanResultDelegate *imageResultDelegate = [[BarkoderImageScanResultDelegate alloc] init];
+  imageResultDelegate.completion = ^(NSArray<DecoderResult *> * _Nonnull decoderResults, NSArray<UIImage *> * _Nullable thumbnails, UIImage * _Nullable resultImage) {
+    NSDictionary *barkoderResultsToJSON = [self barkoderResultsToJson:decoderResults thumbnails:thumbnails image:resultImage];
+    CDVPluginResult *imageScanResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsDictionary:barkoderResultsToJSON];
+    [self.commandDelegate sendPluginResult:imageScanResult callbackId:command.callbackId];
+  };
+
+  [BarkoderHelper scanImage:image bkdConfig:barkoderView.config resultDelegate:imageResultDelegate];
   
   //    });
 }
@@ -876,6 +909,35 @@ CDVPluginResult* pluginResult = nil;
     [self callbackSuccess:command];
 }
 
+- (void)setResultConfirmationCount:(CDVInvokedUrlCommand *)command {
+    int resultConfirmationCount = [[command.arguments objectAtIndex:0] intValue];
+    
+    barkoderView.config.resultConfirmationCount = resultConfirmationCount;
+    
+    [self callbackSuccess:command];
+}
+
+- (void)setResultConfirmationTimeoutMs:(CDVInvokedUrlCommand *)command {
+    int resultConfirmationTimeoutMs = [[command.arguments objectAtIndex:0] intValue];
+    
+    barkoderView.config.resultConfirmationTimeoutMs = resultConfirmationTimeoutMs;
+    
+    [self callbackSuccess:command];
+}
+
+- (void)setResultConfirmationMinDurationMs:(CDVInvokedUrlCommand *)command {
+    int resultConfirmationMinDurationMs = [[command.arguments objectAtIndex:0] intValue];
+    
+    barkoderView.config.resultConfirmationMinDurationMs = resultConfirmationMinDurationMs;
+    
+    [self callbackSuccess:command];
+}
+
+- (void)setResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.resultConfirmationResetOnNewBarcodeMs = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
 - (void)setUpcEanDeblurEnabled:(CDVInvokedUrlCommand *)command {
     BOOL enabled = [[command.arguments objectAtIndex:0] boolValue];
     
@@ -981,11 +1043,6 @@ CDVPluginResult* pluginResult = nil;
             barkoderConfigAsDictionary[@"headerTextColorNonSelected"] = [self parseColor:colorHexCodeHeaderTextColorNonSelected];
         }
         
-        NSError *error = nil;
-        NSData *jsonData = [NSJSONSerialization dataWithJSONObject:barkoderConfigAsDictionary options:NSJSONWritingPrettyPrinted error:&error];
-        
-        NSString *convertedBarkoderConfigAsString = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-        
         NSArray *keys = @[
             @"aztec", @"aztecCompact", @"qr", @"qrMicro", @"code128", @"code93", @"code39",
             @"codabar", @"code11", @"msi", @"upcA", @"upcE", @"upcE1", @"ean13", @"ean8",
@@ -1010,11 +1067,10 @@ CDVPluginResult* pluginResult = nil;
             [dictionary setObject:values[i] forKey:keys[i]];
         }
         
-        for (id key in dictionary) {
-            convertedBarkoderConfigAsString = [convertedBarkoderConfigAsString stringByReplacingOccurrencesOfString:key withString:dictionary[key] options:NSLiteralSearch range:NSMakeRange(0, [convertedBarkoderConfigAsString length])];
-        }
-        
-        barkoderJsonData = [convertedBarkoderConfigAsString dataUsingEncoding:NSUTF8StringEncoding];
+        NSError *error = nil;
+        barkoderJsonData = [NSJSONSerialization dataWithJSONObject:[self renameConfigKeys:barkoderConfigAsDictionary sdkKeys:dictionary]
+                                                           options:NSJSONWritingPrettyPrinted
+                                                             error:&error];
         
     } @catch (NSException *exception) {
         [self callbackErrorMessage:command message:[self barkoderErorrMessage:BARKODER_CONFIG_IS_NOT_VALID]];
@@ -1032,6 +1088,18 @@ CDVPluginResult* pluginResult = nil;
         }
     }];
     
+}
+
+// Renames the keys that equal a key of sdkKeys, at every level. A substring is never replaced ("qr" leaves
+// "qrMicro" alone) and values are never touched, so a matchFilter or header text format stays as it was given
+- (NSDictionary *)renameConfigKeys:(NSDictionary *)dictionary sdkKeys:(NSDictionary *)sdkKeys {
+    NSMutableDictionary *renamed = [NSMutableDictionary dictionaryWithCapacity:dictionary.count];
+    for (id key in dictionary) {
+        id value = dictionary[key];
+        id sdkKey = sdkKeys[key] ?: key;
+        renamed[sdkKey] = [value isKindOfClass:[NSDictionary class]] ? [self renameConfigKeys:value sdkKeys:sdkKeys] : value;
+    }
+    return renamed;
 }
 
 - (void)setIdDocumentMasterChecksumEnabled:(CDVInvokedUrlCommand *)command {
@@ -1101,6 +1169,12 @@ CDVPluginResult* pluginResult = nil;
 - (void)setDynamicExposure:(CDVInvokedUrlCommand *)command {
     int dynamicExposure = [[command.arguments objectAtIndex:0] intValue];
     [barkoderView setDynamicExposure:dynamicExposure];
+    [self callbackSuccess:command];
+}
+
+- (void)setExposureCompensationSequence:(CDVInvokedUrlCommand *)command {
+    NSArray<NSNumber *> *values = [command.arguments objectAtIndex:0];
+    [barkoderView setExposureCompensationSequence:values];
     [self callbackSuccess:command];
 }
 
@@ -1775,6 +1849,22 @@ CDVPluginResult* pluginResult = nil;
 
 - (void)getThresholdBetweenDuplicatesScans:(CDVInvokedUrlCommand *)command {
     [self callbackSuccessInt:command value:(int)[barkoderView.config thresholdBetweenDuplicatesScans]];
+}
+
+- (void)getResultConfirmationCount:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)[barkoderView.config resultConfirmationCount]];
+}
+
+- (void)getResultConfirmationTimeoutMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)[barkoderView.config resultConfirmationTimeoutMs]];
+}
+
+- (void)getResultConfirmationMinDurationMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)[barkoderView.config resultConfirmationMinDurationMs]];
+}
+
+- (void)getResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.resultConfirmationResetOnNewBarcodeMs];
 }
 
 - (void)isVINRestrictionsEnabled:(CDVInvokedUrlCommand *)command {

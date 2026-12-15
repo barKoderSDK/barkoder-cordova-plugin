@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<plugin id="barkoder-cordova-plugin" version="1.7.2"
+<plugin id="barkoder-cordova-plugin" version="1.7.5"
     xmlns="http://apache.org/cordova/ns/plugins/1.0"
     xmlns:android="http://schemas.android.com/apk/res/android">
     <name>BarkoderScanner</name>
@@ -31,6 +31,8 @@
             <feature name="BarkoderScanner">
                 <param name="ios-package" value="BarkoderScanner" />
             </feature>
+            <!-- BarkoderSDK.framework needs iOS 15.0 (the cordova-ios 8 template is 13.0); an app's own deployment-target preference still overrides it -->
+            <preference name="deployment-target" value="15.0" />
         </config-file>
         <source-file src="src/ios/BarkoderScanner.m" />
         <framework src="src/ios/frameworks/Barkoder.xcframework" embed="true" custom="true"/>

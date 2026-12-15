@@ -38,6 +38,7 @@ import com.barkoder.interfaces.BarkoderResultCallback;
 import com.barkoder.overlaymanager.BarkoderAROverlayRefresh;
 
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.HashMap;
 
@@ -104,7 +105,6 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
       return true;
     }
     if (action.equals("scanImage")) {
-      resultCallbackContext = callbackContext;
       this.scanImage(args, callbackContext);
       return true;
     }
@@ -232,6 +232,22 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
       this.setThresholdBetweenDuplicatesScans(args, callbackContext);
       return true;
     }
+    if (action.equals("setResultConfirmationCount")) {
+      this.setResultConfirmationCount(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setResultConfirmationTimeoutMs")) {
+      this.setResultConfirmationTimeoutMs(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setResultConfirmationMinDurationMs")) {
+      this.setResultConfirmationMinDurationMs(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setResultConfirmationResetOnNewBarcodeMs")) {
+      this.setResultConfirmationResetOnNewBarcodeMs(args, callbackContext);
+      return true;
+    }
     if (action.equals("setUpcEanDeblurEnabled")) {
       this.setUpcEanDeblurEnabled(args, callbackContext);
       return true;
@@ -310,6 +326,10 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
     }
     if (action.equals("setDynamicExposure")) {
       this.setDynamicExposure(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setExposureCompensationSequence")) {
+      this.setExposureCompensationSequence(args, callbackContext);
       return true;
     }
     if (action.equals("setCentricFocusAndExposure")) {
@@ -602,6 +622,22 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
     }
     if (action.equals("getThresholdBetweenDuplicatesScans")) {
       this.getThresholdBetweenDuplicatesScans(callbackContext);
+      return true;
+    }
+    if (action.equals("getResultConfirmationCount")) {
+      this.getResultConfirmationCount(callbackContext);
+      return true;
+    }
+    if (action.equals("getResultConfirmationTimeoutMs")) {
+      this.getResultConfirmationTimeoutMs(callbackContext);
+      return true;
+    }
+    if (action.equals("getResultConfirmationMinDurationMs")) {
+      this.getResultConfirmationMinDurationMs(callbackContext);
+      return true;
+    }
+    if (action.equals("getResultConfirmationResetOnNewBarcodeMs")) {
+      this.getResultConfirmationResetOnNewBarcodeMs(callbackContext);
       return true;
     }
     if (action.equals("isVINRestrictionsEnabled")) {
@@ -937,8 +973,12 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
         return;
       }
 
-      // Call the BarkoderHelper's scanImage function with the image, config, and result delegate
-      BarkoderHelper.scanImage(image, barkoderView.config, this, this.barkoderView.getContext());
+      // This image's own result callback, so camera scanning (startScanning) keeps its callback
+      // and the image result goes only to this scanImage call
+      BarkoderHelper.scanImage(image, barkoderView.config, (results, thumbnails, resultImage) -> {
+        JSONObject barkoderResultsToJSON = BarkoderUtil.barkoderResultsToJSON(results, thumbnails, resultImage);
+        callbackContext.success(barkoderResultsToJSON);
+      }, this.barkoderView.getContext());
     });
   }
 
@@ -1315,6 +1355,45 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
     callbackContext.success();
   }
 
+  private void setResultConfirmationCount(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int resultConfirmationCount = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.setResultConfirmationCount(resultConfirmationCount);
+    });
+
+    callbackContext.success();
+  }
+
+  private void setResultConfirmationTimeoutMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int resultConfirmationTimeoutMs = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.setResultConfirmationTimeoutMs(resultConfirmationTimeoutMs);
+    });
+
+    callbackContext.success();
+  }
+
+  private void setResultConfirmationMinDurationMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int resultConfirmationMinDurationMs = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.setResultConfirmationMinDurationMs(resultConfirmationMinDurationMs);
+    });
+
+    callbackContext.success();
+  }
+
+  private void setResultConfirmationResetOnNewBarcodeMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.setResultConfirmationResetOnNewBarcodeMs(value);
+      callbackContext.success();
+    });
+  }
+
   private void setUpcEanDeblurEnabled(JSONArray args, CallbackContext callbackContext) throws JSONException {
     boolean enabled = args.getBoolean(0);
 
@@ -1423,8 +1502,6 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
           configAsJson.put("headerTextColorNonSelected", BarkoderUtil.hexColorToIntColor(colorAsHex));
         }
 
-        String convertedBarkoderConfigAsString = configAsJson.toString();
-
         String[] keys = {
             "aztec", "aztecCompact", "qr", "qrMicro", "code128", "code93", "code39",
             "codabar", "code11", "msi", "upcA", "upcE", "upcE1", "ean13", "ean8",
@@ -1450,11 +1527,7 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
           map.put(keys[i], values[i]);
         }
 
-        for (Map.Entry<String, String> entry : map.entrySet()) {
-          convertedBarkoderConfigAsString = convertedBarkoderConfigAsString.replaceAll(entry.getKey(), entry.getValue());
-        }
-
-        JSONObject convertedConfigAsJson = new JSONObject(convertedBarkoderConfigAsString);
+        JSONObject convertedConfigAsJson = renameConfigKeys(configAsJson, map);
 
         BarkoderHelper.applyJsonToConfig(barkoderView.config, convertedConfigAsJson);
 
@@ -1463,6 +1536,21 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
         callbackContext.error(BarkoderErrors.BARKODER_CONFIG_IS_NOT_VALID + "Error: " + ex.getMessage());
       }
     });
+  }
+
+  // Renames the keys that equal a key of the map, at every level. A substring is never replaced ("qr" leaves
+  // "qrMicro" alone) and values are never touched, so a matchFilter or header text format stays as it was given
+  private static JSONObject renameConfigKeys(JSONObject source, Map<String, String> sdkKeys) throws JSONException {
+    JSONObject renamed = new JSONObject();
+    Iterator<String> keys = source.keys();
+    while (keys.hasNext()) {
+      String key = keys.next();
+      Object value = source.get(key);
+      String sdkKey = sdkKeys.get(key);
+      renamed.put(sdkKey != null ? sdkKey : key,
+          value instanceof JSONObject ? renameConfigKeys((JSONObject) value, sdkKeys) : value);
+    }
+    return renamed;
   }
 
   private void setIdDocumentMasterChecksumEnabled(JSONArray args, CallbackContext callbackContext) throws JSONException {
@@ -1550,6 +1638,21 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
 
     this.cordova.getActivity().runOnUiThread(() -> {
       barkoderView.setDynamicExposure(dynamicExposure);
+    });
+
+    callbackContext.success();
+  }
+
+  private void setExposureCompensationSequence(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    JSONArray valuesAsJson = args.getJSONArray(0);
+    float[] values = new float[valuesAsJson.length()];
+
+    for (int i = 0; i < valuesAsJson.length(); i++) {
+      values[i] = (float) valuesAsJson.getDouble(i);
+    }
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.setExposureCompensationSequence(values);
     });
 
     callbackContext.success();
@@ -2243,6 +2346,30 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
   private void getThresholdBetweenDuplicatesScans(CallbackContext callbackContext) {
     this.cordova.getActivity().runOnUiThread(() -> {
       callbackContext.success(barkoderView.config.getThresholdBetweenDuplicatesScans());
+    });
+  }
+
+  private void getResultConfirmationCount(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getResultConfirmationCount());
+    });
+  }
+
+  private void getResultConfirmationTimeoutMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getResultConfirmationTimeoutMs());
+    });
+  }
+
+  private void getResultConfirmationMinDurationMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getResultConfirmationMinDurationMs());
+    });
+  }
+
+  private void getResultConfirmationResetOnNewBarcodeMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getResultConfirmationResetOnNewBarcodeMs());
     });
   }
 
