@@ -534,16 +534,6 @@ exports.setResultConfirmationMinDurationMs = function (
 };
 
 /**
- * With result confirmation on: a barcode still being confirmed starts its confirmation over when another barcode is read and it hasn't been read for this many milliseconds. 0 turns it off (default).
- * @param {*} value - The value to set
- * @param {*} success - The callback function to be invoked on successful execution
- * @param {*} error - The callback function to be invoked on execution error
- */
-exports.setResultConfirmationResetOnNewBarcodeMs = function (value, success, error) {
-  exec(success, error, barkoderScanner, "setResultConfirmationResetOnNewBarcodeMs", [value]);
-};
-
-/**
  * Sets whether the deblurring feature for UPC/EAN barcodes is enabled
  * @param {*} enabled - Set to true to enable UPC/EAN deblur, false to disable it
  * @param {*} success - The callback function to be invoked on successful execution
@@ -1179,6 +1169,504 @@ exports.setPowerSavingMode = function (powerSavingMode, success, error) {
   exec(success, error, barkoderScanner, "setPowerSavingMode", [powerSavingMode]);
 };
 
+/**
+ * Sets the corner radius (in points) of everything drawn outside AR mode: barcode locations, frame candidates and the outlines in result images. 0 gives sharp corners. Default is 4.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setLocationCornerRadius = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setLocationCornerRadius", [value]);
+};
+
+/**
+ * Shows a gray outline where the decoder sees a barcode it hasn't read yet. The outline appears once the barcode has been seen for about 1 second (camera scanning only).
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setShowFrameCandidates = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setShowFrameCandidates", [value]);
+};
+
+/**
+ * Enables or disables auto boost: while the user keeps aiming at a barcode the decoder sees but can't read, some frames decode it with stronger settings.
+ * Applies to the whole app. A result from a boosted frame has `extra.boosted == "1"`.
+ * @param {*} enabled - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setAutoBoostEnabled = function (enabled, success, error) {
+  exec(success, error, barkoderScanner, "setAutoBoostEnabled", [enabled]);
+};
+
+/**
+ * With result confirmation on: a barcode still being confirmed starts its confirmation over when another barcode is read and it hasn't been read for this many milliseconds. 0 turns it off (default).
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setResultConfirmationResetOnNewBarcodeMs = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setResultConfirmationResetOnNewBarcodeMs", [value]);
+};
+
+/**
+ * Sets the scan layout: the layout JSON, or the layout editor's packed form, as one string. An empty string removes the layout.
+ * Needs the OCR Text licence and the custom option `enable_ocr_functionality` set to 1. Every label comes back as one result of the `layout` type (barcodeType 44).
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setScanLayout = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setScanLayout", [value]);
+};
+
+/**
+ * Enables or disables the use of the gyroscope for AR tracking, which helps on fast turns and through blurred frames.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARUseGyroscope = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARUseGyroscope", [value]);
+};
+
+/**
+ * Sets whether a barcode's AR box is hidden while the barcode is outside where the decoder reads (outside the region of interest, off the scan line, or away from the centre with center scan). Default is true.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARHideOutsideScanArea = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARHideOutsideScanArea", [value]);
+};
+
+/**
+ * Sets the corner radius of the AR boxes in points (scan layout boxes too). 0 gives sharp corners. Default is 4.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARCornerRadius = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARCornerRadius", [value]);
+};
+
+/**
+ * Scan layouts in AR mode: returns the label by itself, without Accept / Reset buttons, once every field is confirmed, or 10 seconds after it was first read when its required fields are read.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARScanLayoutAutoAccept = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARScanLayoutAutoAccept", [value]);
+};
+
+/**
+ * Scan layouts in AR mode: writes a text field's value inside its box. False writes it above the box, like a header. Default is true.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARScanLayoutTextInside = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARScanLayoutTextInside", [value]);
+};
+
+/**
+ * Sets how gently an AR box starts gliding (0 to 1). Works like a CSS cubic-bezier curve together with the deceleration.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARLocationTransitionAcceleration = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARLocationTransitionAcceleration", [value]);
+};
+
+/**
+ * Sets how gently an AR box stops gliding (0 to 1).
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARLocationTransitionDeceleration = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARLocationTransitionDeceleration", [value]);
+};
+
+/**
+ * Sets how long a new AR box takes to fade in, in milliseconds.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARAppearDurationMs = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARAppearDurationMs", [value]);
+};
+
+/**
+ * Sets the size a new AR box starts at, as a percent of the box: above 100 it shrinks onto the barcode, below 100 it grows.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARAppearStartPercent = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARAppearStartPercent", [value]);
+};
+
+/**
+ * Sets how a new AR box settles onto the barcode: 0 smoothstep, 1 linear, 2 to 4 ease-out (quadratic, cubic, quintic).
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARAppearCurve = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARAppearCurve", [value]);
+};
+
+/**
+ * Sets the camera speed (percent of the image per frame) below which an AR box hidden after a fast move shows again. 0 shows it at once.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARRevealMaxSpeedPercent = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARRevealMaxSpeedPercent", [value]);
+};
+
+/**
+ * Sets how far (in barcode sizes) an AR box glides to a corrected position; farther, it's drawn anew. 0 never glides.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARGlideMaxJump = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARGlideMaxJump", [value]);
+};
+
+/**
+ * Lets the decoder skip the codes AR tracking holds steadily, so each frame it only looks for new codes (much less work with many codes in view). A skipped code is still read again every `skipRefreshMs`. Default is true.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARSkipTrackedRegions = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARSkipTrackedRegions", [value]);
+};
+
+/**
+ * With the skip on (`setARSkipTrackedRegions`): a skipped code is read again this long after its last read, in milliseconds (give or take a fifth per code). Default is 1500.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARSkipRefreshMs = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARSkipRefreshMs", [value]);
+};
+
+/**
+ * With the skip on: the decoder stops after this many results per frame (only new codes are left to find). 0 keeps 200, as without the skip. Default is 0.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARSkipMaxResults = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARSkipMaxResults", [value]);
+};
+
+/**
+ * With the skip on: codes are skipped only while the camera moves slower than this percent of the image's long side per frame; faster, every code is read. Default is 5.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARSkipMaxSpeedPercent = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARSkipMaxSpeedPercent", [value]);
+};
+
+/**
+ * With the skip on: codes are also skipped while the camera moves, as long as their look was confirmed in the last 300 ms (a blurred look isn't, so a fast pan reads them again). False skips them only while the camera is still. Default is false.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARSkipLookWhileMoving = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARSkipLookWhileMoving", [value]);
+};
+
+/**
+ * With the skip on: the box of a code the decoder skipped on its last frame is drawn a shade darker. Default is false.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARShowSkippedShade = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARShowSkippedShade", [value]);
+};
+
+/**
+ * Sets how far ahead (at most, in milliseconds) an AR box is drawn along its motion, making up for the camera's delay. 0 draws it where its camera frame had it. Default is 120.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARPredictionMaxMs = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARPredictionMaxMs", [value]);
+};
+
+/**
+ * Sets AR mode's decoding timeout in milliseconds: a frame's decode stops after this long. Used instead of the decoder's decoding timeout. 0 means no limit. Default is 400.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setARDecodingTimeoutMs = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setARDecodingTimeoutMs", [value]);
+};
+
+/**
+ * Sets the QR decoding effort: -1 by decoding speed (default), 0 to 3.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setQrEffort = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setQrEffort", [value]);
+};
+
+/**
+ * Sets the QR module grid pass on unread 2D regions: -1 by decoding speed (default), 0 off, 1 to 3.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setQrSmartGrid = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setQrSmartGrid", [value]);
+};
+
+/**
+ * Sets QR deblurring for blurred symbols: 0 off (default), 1 fast to 3 best and slowest.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setQrDeblur = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setQrDeblur", [value]);
+};
+
+/**
+ * Sets the Datamatrix decoding effort: -1 by decoding speed (default), 0 to 2.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setDatamatrixEffort = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setDatamatrixEffort", [value]);
+};
+
+/**
+ * Sets the Datamatrix module grid pass on unread 2D regions: -1 by decoding speed (default), 0 off, 1 to 3.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setDatamatrixSmartGrid = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setDatamatrixSmartGrid", [value]);
+};
+
+/**
+ * Sets Datamatrix deblurring for blurred symbols: 0 off (default), 1 fast to 3 best and slowest.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setDatamatrixDeblur = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setDatamatrixDeblur", [value]);
+};
+
+/**
+ * Sets the PDF417 decoding effort (also MicroPDF417): -1 by decoding speed (default), 0 to 3.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setPdf417Effort = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setPdf417Effort", [value]);
+};
+
+/**
+ * Sets PDF417 deblurring for blurred symbols: 0 off (default), 1 fast to 3 best and slowest.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setPdf417Deblur = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setPdf417Deblur", [value]);
+};
+
+/**
+ * Sets the Aztec module grid pass on unread 2D regions (also Aztec Compact): -1 by decoding speed (default), 0 off, 1 to 3.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setAztecSmartGrid = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setAztecSmartGrid", [value]);
+};
+
+/**
+ * Sets Aztec deblurring for blurred symbols (also Aztec Compact): 0 off (default), 1 to 2 best and slowest.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setAztecDeblur = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setAztecDeblur", [value]);
+};
+
+/**
+ * Sets Code 128 deblurring: 0 off, 1 fast, 2 normal, 3 slow.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setCode128Deblur = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setCode128Deblur", [value]);
+};
+
+/**
+ * Sets the decoding timeout in milliseconds: a frame's decode stops after this long. 0 means no limit (default). AR mode uses setARDecodingTimeoutMs instead.
+ * @param {*} value - The value to set
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setDecodingTimeoutMs = function (value, success, error) {
+  exec(success, error, barkoderScanner, "setDecodingTimeoutMs", [value]);
+};
+
+/**
+ * Checks a scan layout without setting it. The success callback gets an empty string when the layout can be used, otherwise what's wrong with it.
+ * @param {*} layout - The scan layout as one string
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.checkScanLayout = function (layout, success, error) {
+  exec(success, error, barkoderScanner, "checkScanLayout", [layout]);
+};
+
+/**
+ * Drops the scan layout label being collected; the next frame starts a new one. In AR mode this is the Reset button.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.resetScanLayout = function (success, error) {
+  exec(success, error, barkoderScanner, "resetScanLayout", []);
+};
+
+/**
+ * Returns the scan layout label collected so far (once its required fields are read) and starts the next one. In AR mode this is the Accept button.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.acceptScanLayout = function (success, error) {
+  exec(success, error, barkoderScanner, "acceptScanLayout", []);
+};
+
+/**
+ * Configures the Reset / Accept buttons shown inside the preview for scan layouts in AR mode. Every option is optional; one left out keeps its default.
+ * Their state comes in the document event "barkoderScanLayoutStateChangedEvent" (document.addEventListener); the event has the properties of BarkoderScanLayoutState.
+ * @param {*} options - An object with any of:
+ * visible - Show the buttons. False hides them so the app can draw its own; the event still gives their state.
+ * frame - Position and size of the buttons in points, inside the scanner view: { x, y, width, height }. Default: at the bottom, centred, about 80 % of the width, 46 points high.
+ * resetTitle, acceptTitle - Button titles. Default "Reset" and "Accept".
+ * resetIcon, acceptIcon - Button icons as Base64-encoded image strings.
+ * titleColor - Title color. Hex string; default white.
+ * resetColor - Reset button color. Hex string; default red.
+ * acceptColorWaiting - Accept button color while required fields aren't read yet (the button is disabled). Hex string; default dark gray.
+ * acceptColorRequired - Accept button color when the required fields are read but an optional one isn't. Hex string; default orange.
+ * acceptColorComplete - Accept button color when every field is read. Hex string; default green.
+ * cornerRadius - Corner radius of the buttons in points. Default 12.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.configureScanLayoutButtons = function (options, success, error) {
+  exec(success, error, barkoderScanner, "configureScanLayoutButtons", [options || {}]);
+};
+
+/**
+ * Meters auto exposure on the middle of the region of interest instead of the camera's own metering.
+ * @param {*} sizePercent - The metered area as a percent of the region (for example 30). 0 turns it off (default).
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setRoiExposureMetering = function (sizePercent, success, error) {
+  exec(success, error, barkoderScanner, "setRoiExposureMetering", [sizePercent]);
+};
+
+/**
+ * Sets the OCR Text recognition languages; the order is the priority. An empty array uses the recognizer's defaults. getAvailableTextLanguages lists the codes this build accepts.
+ * @param {*} languages - Language codes, for example ["en", "de"]
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setOcrTextLanguages = function (languages, success, error) {
+  exec(success, error, barkoderScanner, "setOcrTextLanguages", [languages]);
+};
+
+/**
+ * Adds an ML model (a .bkm file) for the given type from a file path. The success callback gets { result, error }: result is the model's index within its type, -1 refused, -2 a model of another type; error has the reason.
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} path - The path of the model file
+ * @param {*} name - Optional name for the model (null for none)
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.addMLModelFile = function (type, path, name, success, error) {
+  exec(success, error, barkoderScanner, "addMLModelFile", [type, path, name]);
+};
+
+/**
+ * Adds an ML model for the given type from its bytes as a Base64 string. The success callback gets { result, error } like addMLModelFile.
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} base64 - The model's bytes as a Base64 string
+ * @param {*} name - Optional name for the model (null for none)
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.addMLModelData = function (type, base64, name, success, error) {
+  exec(success, error, barkoderScanner, "addMLModelData", [type, base64, name]);
+};
+
+/**
+ * Adds every ML model of the given type in a folder. The success callback gets { result, error }: result is how many models of that type are now available, -1 when the folder can't be read; error lists the refused files.
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} path - The path of the folder
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.addMLModelFolder = function (type, path, success, error) {
+  exec(success, error, barkoderScanner, "addMLModelFolder", [type, path]);
+};
+
+/**
+ * Selects the ML model of the given type by its index (0 = the built-in default). The success callback gets { result, error }: result 0, or -1 with the reason in error (the current model stays selected).
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} index - The model's index within its type
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setMLModel = function (type, index, success, error) {
+  exec(success, error, barkoderScanner, "setMLModel", [type, index]);
+};
+
+/**
+ * Selects the ML model of the given type by its name. The success callback gets { result, error } like setMLModel.
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} name - The model's name
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setMLModelByName = function (type, name, success, error) {
+  exec(success, error, barkoderScanner, "setMLModelByName", [type, name]);
+};
+
 // - Getters
 
 /**
@@ -1540,15 +2028,6 @@ exports.getResultConfirmationMinDurationMs = function (success, error) {
     "getResultConfirmationMinDurationMs",
     []
   );
-};
-
-/**
- * Retrieves the time (in milliseconds) after which a barcode still being confirmed starts its confirmation over when another barcode is read.
- * @param {*} success - The callback function to be invoked on successful execution
- * @param {*} error - The callback function to be invoked on execution error
- */
-exports.getResultConfirmationResetOnNewBarcodeMs = function (success, error) {
-  exec(success, error, barkoderScanner, "getResultConfirmationResetOnNewBarcodeMs", []);
 };
 
 /**
@@ -1936,4 +2415,474 @@ exports.getPowerSavingMode = function (success, error) {
  */
 exports.getDeviceId = function (success, error) {
   exec(success, error, barkoderScanner, "getDeviceId", []);
+};
+
+/**
+ * Retrieves the corner radius (in points) of everything drawn outside AR mode.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getLocationCornerRadius = function (success, error) {
+  exec(success, error, barkoderScanner, "getLocationCornerRadius", []);
+};
+
+/**
+ * Retrieves whether frame candidates (barcodes seen but not read yet) are shown.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getShowFrameCandidates = function (success, error) {
+  exec(success, error, barkoderScanner, "getShowFrameCandidates", []);
+};
+
+/**
+ * Retrieves whether auto boost is enabled.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.isAutoBoostEnabled = function (success, error) {
+  exec(success, error, barkoderScanner, "isAutoBoostEnabled", []);
+};
+
+/**
+ * Retrieves the time (in milliseconds) after which a barcode still being confirmed starts its confirmation over when another barcode is read.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getResultConfirmationResetOnNewBarcodeMs = function (success, error) {
+  exec(success, error, barkoderScanner, "getResultConfirmationResetOnNewBarcodeMs", []);
+};
+
+/**
+ * Retrieves the scan layout that is set; an empty string when there is none.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getScanLayout = function (success, error) {
+  exec(success, error, barkoderScanner, "getScanLayout", []);
+};
+
+/**
+ * Retrieves whether the gyroscope is used for AR tracking.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARUseGyroscope = function (success, error) {
+  exec(success, error, barkoderScanner, "getARUseGyroscope", []);
+};
+
+/**
+ * Retrieves whether a barcode's AR box is hidden while the barcode is outside where the decoder reads.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARHideOutsideScanArea = function (success, error) {
+  exec(success, error, barkoderScanner, "getARHideOutsideScanArea", []);
+};
+
+/**
+ * Retrieves the corner radius of the AR boxes in points.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARCornerRadius = function (success, error) {
+  exec(success, error, barkoderScanner, "getARCornerRadius", []);
+};
+
+/**
+ * Retrieves whether scan layout labels are returned by themselves in AR mode, without Accept / Reset buttons.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARScanLayoutAutoAccept = function (success, error) {
+  exec(success, error, barkoderScanner, "getARScanLayoutAutoAccept", []);
+};
+
+/**
+ * Retrieves whether a scan layout text field's value is written inside its box in AR mode.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARScanLayoutTextInside = function (success, error) {
+  exec(success, error, barkoderScanner, "getARScanLayoutTextInside", []);
+};
+
+/**
+ * Retrieves how gently an AR box starts gliding (0 to 1).
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARLocationTransitionAcceleration = function (success, error) {
+  exec(success, error, barkoderScanner, "getARLocationTransitionAcceleration", []);
+};
+
+/**
+ * Retrieves how gently an AR box stops gliding (0 to 1).
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARLocationTransitionDeceleration = function (success, error) {
+  exec(success, error, barkoderScanner, "getARLocationTransitionDeceleration", []);
+};
+
+/**
+ * Retrieves how long a new AR box takes to fade in, in milliseconds.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARAppearDurationMs = function (success, error) {
+  exec(success, error, barkoderScanner, "getARAppearDurationMs", []);
+};
+
+/**
+ * Retrieves the size a new AR box starts at, as a percent of the box.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARAppearStartPercent = function (success, error) {
+  exec(success, error, barkoderScanner, "getARAppearStartPercent", []);
+};
+
+/**
+ * Retrieves how a new AR box settles onto the barcode: 0 smoothstep, 1 linear, 2 to 4 ease-out.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARAppearCurve = function (success, error) {
+  exec(success, error, barkoderScanner, "getARAppearCurve", []);
+};
+
+/**
+ * Retrieves the camera speed (percent of the image per frame) below which a hidden AR box shows again.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARRevealMaxSpeedPercent = function (success, error) {
+  exec(success, error, barkoderScanner, "getARRevealMaxSpeedPercent", []);
+};
+
+/**
+ * Retrieves how far (in barcode sizes) an AR box glides to a corrected position.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARGlideMaxJump = function (success, error) {
+  exec(success, error, barkoderScanner, "getARGlideMaxJump", []);
+};
+
+/**
+ * Retrieves whether the decoder skips the codes AR tracking holds steadily.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARSkipTrackedRegions = function (success, error) {
+  exec(success, error, barkoderScanner, "getARSkipTrackedRegions", []);
+};
+
+/**
+ * Retrieves how long after its last read a skipped code is read again, in milliseconds.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARSkipRefreshMs = function (success, error) {
+  exec(success, error, barkoderScanner, "getARSkipRefreshMs", []);
+};
+
+/**
+ * Retrieves the decoder's results limit per frame while the skip is on (0: 200).
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARSkipMaxResults = function (success, error) {
+  exec(success, error, barkoderScanner, "getARSkipMaxResults", []);
+};
+
+/**
+ * Retrieves the camera speed (percent of the image's long side per frame) below which codes are skipped.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARSkipMaxSpeedPercent = function (success, error) {
+  exec(success, error, barkoderScanner, "getARSkipMaxSpeedPercent", []);
+};
+
+/**
+ * Retrieves whether codes are also skipped while the camera moves.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARSkipLookWhileMoving = function (success, error) {
+  exec(success, error, barkoderScanner, "getARSkipLookWhileMoving", []);
+};
+
+/**
+ * Retrieves whether the box of a skipped code is drawn a shade darker.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARShowSkippedShade = function (success, error) {
+  exec(success, error, barkoderScanner, "getARShowSkippedShade", []);
+};
+
+/**
+ * Retrieves how far ahead (at most, in milliseconds) an AR box is drawn along its motion.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARPredictionMaxMs = function (success, error) {
+  exec(success, error, barkoderScanner, "getARPredictionMaxMs", []);
+};
+
+/**
+ * Retrieves AR mode's decoding timeout in milliseconds.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getARDecodingTimeoutMs = function (success, error) {
+  exec(success, error, barkoderScanner, "getARDecodingTimeoutMs", []);
+};
+
+/**
+ * Retrieves the QR decoding effort.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getQrEffort = function (success, error) {
+  exec(success, error, barkoderScanner, "getQrEffort", []);
+};
+
+/**
+ * Retrieves the QR module grid pass level.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getQrSmartGrid = function (success, error) {
+  exec(success, error, barkoderScanner, "getQrSmartGrid", []);
+};
+
+/**
+ * Retrieves the QR deblurring level.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getQrDeblur = function (success, error) {
+  exec(success, error, barkoderScanner, "getQrDeblur", []);
+};
+
+/**
+ * Retrieves the Datamatrix decoding effort.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getDatamatrixEffort = function (success, error) {
+  exec(success, error, barkoderScanner, "getDatamatrixEffort", []);
+};
+
+/**
+ * Retrieves the Datamatrix module grid pass level.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getDatamatrixSmartGrid = function (success, error) {
+  exec(success, error, barkoderScanner, "getDatamatrixSmartGrid", []);
+};
+
+/**
+ * Retrieves the Datamatrix deblurring level.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getDatamatrixDeblur = function (success, error) {
+  exec(success, error, barkoderScanner, "getDatamatrixDeblur", []);
+};
+
+/**
+ * Retrieves the PDF417 decoding effort.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getPdf417Effort = function (success, error) {
+  exec(success, error, barkoderScanner, "getPdf417Effort", []);
+};
+
+/**
+ * Retrieves the PDF417 deblurring level.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getPdf417Deblur = function (success, error) {
+  exec(success, error, barkoderScanner, "getPdf417Deblur", []);
+};
+
+/**
+ * Retrieves the Aztec module grid pass level.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getAztecSmartGrid = function (success, error) {
+  exec(success, error, barkoderScanner, "getAztecSmartGrid", []);
+};
+
+/**
+ * Retrieves the Aztec deblurring level.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getAztecDeblur = function (success, error) {
+  exec(success, error, barkoderScanner, "getAztecDeblur", []);
+};
+
+/**
+ * Retrieves the Code 128 deblurring level.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getCode128Deblur = function (success, error) {
+  exec(success, error, barkoderScanner, "getCode128Deblur", []);
+};
+
+/**
+ * Retrieves the decoding timeout in milliseconds.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getDecodingTimeoutMs = function (success, error) {
+  exec(success, error, barkoderScanner, "getDecodingTimeoutMs", []);
+};
+
+/**
+ * Retrieves the OCR Text recognition languages.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getOcrTextLanguages = function (success, error) {
+  exec(success, error, barkoderScanner, "getOcrTextLanguages", []);
+};
+
+/**
+ * Retrieves the OCR Text recognition languages this build can read, the codes setOcrTextLanguages accepts. Empty without the OCR Text decoder.
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getAvailableTextLanguages = function (success, error) {
+  exec(success, error, barkoderScanner, "getAvailableTextLanguages", []);
+};
+
+/**
+ * Retrieves how many ML models of the given type there are (built-in plus added).
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getMLModelCount = function (type, success, error) {
+  exec(success, error, barkoderScanner, "getMLModelCount", [type]);
+};
+
+/**
+ * Retrieves information about the ML model of the given type at the given index (name, source, state, ...); null for a wrong index.
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} index - The model's index within its type
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getMLModelInfo = function (type, index, success, error) {
+  exec(success, error, barkoderScanner, "getMLModelInfo", [type, index]);
+};
+
+/**
+ * Retrieves the index of the selected ML model of the given type (0 = the built-in default, -1 when there is no model of that type).
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getMLModel = function (type, success, error) {
+  exec(success, error, barkoderScanner, "getMLModel", [type]);
+};
+
+/**
+ * Sets how a 1D barcode type is read: the SDK's choice (default), by segments, along lines, or both. Barcode types that aren't 1D ignore it. UPC-A / UPC-E / UPC-E1 / EAN-13 / EAN-8, ITF / ITF-14 and Code 39 / Code 32 share one decoder each, which uses the union of their methods.
+ * @param {*} type - The barcode type (BarcodeType)
+ * @param {*} method - How it's read (BarkoderDecodingMethod)
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setBarcodeTypeDecodingMethod = function (type, method, success, error) {
+  exec(success, error, barkoderScanner, "setBarcodeTypeDecodingMethod", [type, method]);
+};
+
+/**
+ * Retrieves how a 1D barcode type is read: success gets its BarkoderDecodingMethod.
+ * @param {*} type - The barcode type (BarcodeType)
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getBarcodeTypeDecodingMethod = function (type, success, error) {
+  exec(success, error, barkoderScanner, "getBarcodeTypeDecodingMethod", [type]);
+};
+
+/**
+ * Sets a custom option of the barKoder lib whose value is text (setCustomOption is for numbers). success gets 0, or -1 when this lib doesn't know the option.
+ * @param {*} option - The option's name
+ * @param {*} value - Its text
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setCustomOptionString = function (option, value, success, error) {
+  exec(success, error, barkoderScanner, "setCustomOptionString", [option, value]);
+};
+
+/**
+ * Retrieves the text of a custom option set with setCustomOptionString; empty when the option isn't known or set.
+ * @param {*} option - The option's name
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getCustomOptionString = function (option, success, error) {
+  exec(success, error, barkoderScanner, "getCustomOptionString", [option]);
+};
+
+/**
+ * Sets a global option of the barKoder lib; it applies to every scanner in the app. success gets the lib's result code.
+ * @param {*} option - The option (BarkoderGlobalOption)
+ * @param {*} value - Its value
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.setGlobalOption = function (option, value, success, error) {
+  exec(success, error, barkoderScanner, "setGlobalOption", [option, value]);
+};
+
+/**
+ * Retrieves a global option of the barKoder lib.
+ * @param {*} option - The option (BarkoderGlobalOption)
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.getGlobalOption = function (option, success, error) {
+  exec(success, error, barkoderScanner, "getGlobalOption", [option]);
+};
+
+/**
+ * Adds an ML model shipped inside the app: a path in its www folder (for example "models/my_model.bkm"). success gets
+ * result and error, like addMLModelFile.
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} path - The path in www
+ * @param {*} name - Optional name for the model
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.addMLModelAsset = function (type, path, name, success, error) {
+  exec(success, error, barkoderScanner, "addMLModelAsset", [type, path, name]);
+};
+
+/**
+ * Adds every ML model of the given type in a folder of the app's www folder (for example "models"). success gets result
+ * and error, like addMLModelFolder.
+ * @param {*} type - The model type (BarkoderMLModelType)
+ * @param {*} path - The folder's path in www
+ * @param {*} success - The callback function to be invoked on successful execution
+ * @param {*} error - The callback function to be invoked on execution error
+ */
+exports.addMLModelAssets = function (type, path, success, error) {
+  exec(success, error, barkoderScanner, "addMLModelAssets", [type, path]);
 };

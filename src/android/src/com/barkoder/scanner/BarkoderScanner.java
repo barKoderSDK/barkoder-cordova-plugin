@@ -4,6 +4,9 @@ import static android.content.ContentValues.TAG;
 
 import android.content.Context;
 import android.graphics.BitmapFactory;
+import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -37,6 +40,7 @@ import com.barkoder.enums.BarkoderRoiCenterMark;
 import com.barkoder.interfaces.BarkoderResultCallback;
 import com.barkoder.overlaymanager.BarkoderAROverlayRefresh;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Map;
@@ -242,10 +246,6 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
     }
     if (action.equals("setResultConfirmationMinDurationMs")) {
       this.setResultConfirmationMinDurationMs(args, callbackContext);
-      return true;
-    }
-    if (action.equals("setResultConfirmationResetOnNewBarcodeMs")) {
-      this.setResultConfirmationResetOnNewBarcodeMs(args, callbackContext);
       return true;
     }
     if (action.equals("setUpcEanDeblurEnabled")) {
@@ -636,10 +636,6 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
       this.getResultConfirmationMinDurationMs(callbackContext);
       return true;
     }
-    if (action.equals("getResultConfirmationResetOnNewBarcodeMs")) {
-      this.getResultConfirmationResetOnNewBarcodeMs(callbackContext);
-      return true;
-    }
     if (action.equals("isVINRestrictionsEnabled")) {
       this.isVINRestrictionsEnabled(callbackContext);
       return true;
@@ -810,6 +806,398 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
     }
     if (action.equals("getReturnOnlyMatchedResults")) {
       this.getReturnOnlyMatchedResults(callbackContext);
+      return true;
+    }
+    if (action.equals("setLocationCornerRadius")) {
+      this.setLocationCornerRadius(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getLocationCornerRadius")) {
+      this.getLocationCornerRadius(callbackContext);
+      return true;
+    }
+    if (action.equals("setShowFrameCandidates")) {
+      this.setShowFrameCandidates(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getShowFrameCandidates")) {
+      this.getShowFrameCandidates(callbackContext);
+      return true;
+    }
+    if (action.equals("setAutoBoostEnabled")) {
+      this.setAutoBoostEnabled(args, callbackContext);
+      return true;
+    }
+    if (action.equals("isAutoBoostEnabled")) {
+      this.isAutoBoostEnabled(callbackContext);
+      return true;
+    }
+    if (action.equals("setResultConfirmationResetOnNewBarcodeMs")) {
+      this.setResultConfirmationResetOnNewBarcodeMs(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getResultConfirmationResetOnNewBarcodeMs")) {
+      this.getResultConfirmationResetOnNewBarcodeMs(callbackContext);
+      return true;
+    }
+    if (action.equals("setScanLayout")) {
+      this.setScanLayout(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getScanLayout")) {
+      this.getScanLayout(callbackContext);
+      return true;
+    }
+    if (action.equals("setARUseGyroscope")) {
+      this.setARUseGyroscope(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARUseGyroscope")) {
+      this.getARUseGyroscope(callbackContext);
+      return true;
+    }
+    if (action.equals("setARHideOutsideScanArea")) {
+      this.setARHideOutsideScanArea(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARHideOutsideScanArea")) {
+      this.getARHideOutsideScanArea(callbackContext);
+      return true;
+    }
+    if (action.equals("setARCornerRadius")) {
+      this.setARCornerRadius(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARCornerRadius")) {
+      this.getARCornerRadius(callbackContext);
+      return true;
+    }
+    if (action.equals("setARScanLayoutAutoAccept")) {
+      this.setARScanLayoutAutoAccept(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARScanLayoutAutoAccept")) {
+      this.getARScanLayoutAutoAccept(callbackContext);
+      return true;
+    }
+    if (action.equals("setARScanLayoutTextInside")) {
+      this.setARScanLayoutTextInside(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARScanLayoutTextInside")) {
+      this.getARScanLayoutTextInside(callbackContext);
+      return true;
+    }
+    if (action.equals("setARLocationTransitionAcceleration")) {
+      this.setARLocationTransitionAcceleration(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARLocationTransitionAcceleration")) {
+      this.getARLocationTransitionAcceleration(callbackContext);
+      return true;
+    }
+    if (action.equals("setARLocationTransitionDeceleration")) {
+      this.setARLocationTransitionDeceleration(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARLocationTransitionDeceleration")) {
+      this.getARLocationTransitionDeceleration(callbackContext);
+      return true;
+    }
+    if (action.equals("setARAppearDurationMs")) {
+      this.setARAppearDurationMs(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARAppearDurationMs")) {
+      this.getARAppearDurationMs(callbackContext);
+      return true;
+    }
+    if (action.equals("setARAppearStartPercent")) {
+      this.setARAppearStartPercent(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARAppearStartPercent")) {
+      this.getARAppearStartPercent(callbackContext);
+      return true;
+    }
+    if (action.equals("setARAppearCurve")) {
+      this.setARAppearCurve(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARAppearCurve")) {
+      this.getARAppearCurve(callbackContext);
+      return true;
+    }
+    if (action.equals("setARRevealMaxSpeedPercent")) {
+      this.setARRevealMaxSpeedPercent(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARRevealMaxSpeedPercent")) {
+      this.getARRevealMaxSpeedPercent(callbackContext);
+      return true;
+    }
+    if (action.equals("setARGlideMaxJump")) {
+      this.setARGlideMaxJump(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARGlideMaxJump")) {
+      this.getARGlideMaxJump(callbackContext);
+      return true;
+    }
+    if (action.equals("setARSkipTrackedRegions")) {
+      this.setARSkipTrackedRegions(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARSkipTrackedRegions")) {
+      this.getARSkipTrackedRegions(callbackContext);
+      return true;
+    }
+    if (action.equals("setARSkipRefreshMs")) {
+      this.setARSkipRefreshMs(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARSkipRefreshMs")) {
+      this.getARSkipRefreshMs(callbackContext);
+      return true;
+    }
+    if (action.equals("setARSkipMaxResults")) {
+      this.setARSkipMaxResults(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARSkipMaxResults")) {
+      this.getARSkipMaxResults(callbackContext);
+      return true;
+    }
+    if (action.equals("setARSkipMaxSpeedPercent")) {
+      this.setARSkipMaxSpeedPercent(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARSkipMaxSpeedPercent")) {
+      this.getARSkipMaxSpeedPercent(callbackContext);
+      return true;
+    }
+    if (action.equals("setARSkipLookWhileMoving")) {
+      this.setARSkipLookWhileMoving(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARSkipLookWhileMoving")) {
+      this.getARSkipLookWhileMoving(callbackContext);
+      return true;
+    }
+    if (action.equals("setARShowSkippedShade")) {
+      this.setARShowSkippedShade(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARShowSkippedShade")) {
+      this.getARShowSkippedShade(callbackContext);
+      return true;
+    }
+    if (action.equals("setARPredictionMaxMs")) {
+      this.setARPredictionMaxMs(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARPredictionMaxMs")) {
+      this.getARPredictionMaxMs(callbackContext);
+      return true;
+    }
+    if (action.equals("setARDecodingTimeoutMs")) {
+      this.setARDecodingTimeoutMs(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getARDecodingTimeoutMs")) {
+      this.getARDecodingTimeoutMs(callbackContext);
+      return true;
+    }
+    if (action.equals("setQrEffort")) {
+      this.setQrEffort(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getQrEffort")) {
+      this.getQrEffort(callbackContext);
+      return true;
+    }
+    if (action.equals("setQrSmartGrid")) {
+      this.setQrSmartGrid(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getQrSmartGrid")) {
+      this.getQrSmartGrid(callbackContext);
+      return true;
+    }
+    if (action.equals("setQrDeblur")) {
+      this.setQrDeblur(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getQrDeblur")) {
+      this.getQrDeblur(callbackContext);
+      return true;
+    }
+    if (action.equals("setDatamatrixEffort")) {
+      this.setDatamatrixEffort(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getDatamatrixEffort")) {
+      this.getDatamatrixEffort(callbackContext);
+      return true;
+    }
+    if (action.equals("setDatamatrixSmartGrid")) {
+      this.setDatamatrixSmartGrid(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getDatamatrixSmartGrid")) {
+      this.getDatamatrixSmartGrid(callbackContext);
+      return true;
+    }
+    if (action.equals("setDatamatrixDeblur")) {
+      this.setDatamatrixDeblur(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getDatamatrixDeblur")) {
+      this.getDatamatrixDeblur(callbackContext);
+      return true;
+    }
+    if (action.equals("setPdf417Effort")) {
+      this.setPdf417Effort(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getPdf417Effort")) {
+      this.getPdf417Effort(callbackContext);
+      return true;
+    }
+    if (action.equals("setPdf417Deblur")) {
+      this.setPdf417Deblur(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getPdf417Deblur")) {
+      this.getPdf417Deblur(callbackContext);
+      return true;
+    }
+    if (action.equals("setAztecSmartGrid")) {
+      this.setAztecSmartGrid(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getAztecSmartGrid")) {
+      this.getAztecSmartGrid(callbackContext);
+      return true;
+    }
+    if (action.equals("setAztecDeblur")) {
+      this.setAztecDeblur(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getAztecDeblur")) {
+      this.getAztecDeblur(callbackContext);
+      return true;
+    }
+    if (action.equals("setCode128Deblur")) {
+      this.setCode128Deblur(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getCode128Deblur")) {
+      this.getCode128Deblur(callbackContext);
+      return true;
+    }
+    if (action.equals("setDecodingTimeoutMs")) {
+      this.setDecodingTimeoutMs(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getDecodingTimeoutMs")) {
+      this.getDecodingTimeoutMs(callbackContext);
+      return true;
+    }
+    if (action.equals("checkScanLayout")) {
+      this.checkScanLayout(args, callbackContext);
+      return true;
+    }
+    if (action.equals("resetScanLayout")) {
+      this.resetScanLayout(args, callbackContext);
+      return true;
+    }
+    if (action.equals("acceptScanLayout")) {
+      this.acceptScanLayout(args, callbackContext);
+      return true;
+    }
+    if (action.equals("configureScanLayoutButtons")) {
+      this.configureScanLayoutButtons(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setRoiExposureMetering")) {
+      this.setRoiExposureMetering(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setOcrTextLanguages")) {
+      this.setOcrTextLanguages(args, callbackContext);
+      return true;
+    }
+    if (action.equals("addMLModelFile")) {
+      this.addMLModelFile(args, callbackContext);
+      return true;
+    }
+    if (action.equals("addMLModelData")) {
+      this.addMLModelData(args, callbackContext);
+      return true;
+    }
+    if (action.equals("addMLModelFolder")) {
+      this.addMLModelFolder(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setMLModel")) {
+      this.setMLModel(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setMLModelByName")) {
+      this.setMLModelByName(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getMLModelCount")) {
+      this.getMLModelCount(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getMLModelInfo")) {
+      this.getMLModelInfo(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getMLModel")) {
+      this.getMLModel(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setBarcodeTypeDecodingMethod")) {
+      this.setBarcodeTypeDecodingMethod(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getBarcodeTypeDecodingMethod")) {
+      this.getBarcodeTypeDecodingMethod(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setCustomOptionString")) {
+      this.setCustomOptionString(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getCustomOptionString")) {
+      this.getCustomOptionString(args, callbackContext);
+      return true;
+    }
+    if (action.equals("setGlobalOption")) {
+      this.setGlobalOption(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getGlobalOption")) {
+      this.getGlobalOption(args, callbackContext);
+      return true;
+    }
+    if (action.equals("addMLModelAsset")) {
+      this.addMLModelAsset(args, callbackContext);
+      return true;
+    }
+    if (action.equals("addMLModelAssets")) {
+      this.addMLModelAssets(args, callbackContext);
+      return true;
+    }
+    if (action.equals("getOcrTextLanguages")) {
+      this.getOcrTextLanguages(callbackContext);
+      return true;
+    }
+    if (action.equals("getAvailableTextLanguages")) {
+      this.getAvailableTextLanguages(callbackContext);
       return true;
     }
     return false;
@@ -1189,7 +1577,9 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
               barcodeTypeOrdinal == Barkoder.BarcodeType.Code39.ordinal() ||
               barcodeTypeOrdinal == Barkoder.BarcodeType.Codabar.ordinal() ||
               barcodeTypeOrdinal == Barkoder.BarcodeType.Code11.ordinal() ||
-              barcodeTypeOrdinal == Barkoder.BarcodeType.Msi.ordinal()) {
+              barcodeTypeOrdinal == Barkoder.BarcodeType.Msi.ordinal() ||
+              barcodeTypeOrdinal == Barkoder.DecoderType.Pharmacode.getValue() ||
+              barcodeTypeOrdinal == Barkoder.DecoderType.PharmacodeTwoTrack.getValue()) {
         try {
           final Barkoder.SpecificConfig specificConfig = BarkoderUtil.getSpecificConfigRefFromBarcodeTypeOrdinal(barcodeTypeOrdinal,
                   barkoderView.config.getDecoderConfig());
@@ -1385,15 +1775,6 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
     callbackContext.success();
   }
 
-  private void setResultConfirmationResetOnNewBarcodeMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
-    int value = args.getInt(0);
-
-    this.cordova.getActivity().runOnUiThread(() -> {
-      barkoderView.config.setResultConfirmationResetOnNewBarcodeMs(value);
-      callbackContext.success();
-    });
-  }
-
   private void setUpcEanDeblurEnabled(JSONArray args, CallbackContext callbackContext) throws JSONException {
     boolean enabled = args.getBoolean(0);
 
@@ -1509,6 +1890,7 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
             "iata25", "matrix25", "datalogic25", "coop25", "code32", "telepen", "dotcode",
             "idDocument", "databar14", "databarLimited", "databarExpanded",
             "postalIMB", "postnet", "planet", "australianPost", "royalMail", "kix", "japanesePost", "maxiCode", "ocrText",
+            "rmqr", "pharmacode", "pharmacodeTwoTrack", "upu4State", "canadaPost", "hanXin", "mailmark", "cepnet",
             "minLength", "maxLength", "threadsLimit", "roiX", "roiY", "roiWidth", "roiHeight"
         };
 
@@ -1519,6 +1901,7 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
             "IATA 25", "Matrix 25", "Datalogic 25", "COOP 25", "Code 32", "Telepen", "Dotcode",
             "ID Document", "Databar 14", "Databar Limited", "Databar Expanded",
             "Postal IMB", "Postnet", "Planet", "Australian Post", "Royal Mail", "KIX", "Japanese Post", "MaxiCode", "OCR Text",
+            "rMQR", "Pharmacode", "Pharmacode Two-Track", "UPU 4-State", "Canada Post", "Han Xin", "Mailmark", "CEPNet",
             "minimumLength", "maximumLength", "maxThreads", "roi_x", "roi_y", "roi_w", "roi_h"
         };
 
@@ -2222,7 +2605,9 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
               barcodeTypeOrdinal == Barkoder.BarcodeType.Code39.ordinal() ||
               barcodeTypeOrdinal == Barkoder.BarcodeType.Codabar.ordinal() ||
               barcodeTypeOrdinal == Barkoder.BarcodeType.Code11.ordinal() ||
-              barcodeTypeOrdinal == Barkoder.BarcodeType.Msi.ordinal()) {
+              barcodeTypeOrdinal == Barkoder.BarcodeType.Msi.ordinal() ||
+              barcodeTypeOrdinal == Barkoder.DecoderType.Pharmacode.getValue() ||
+              barcodeTypeOrdinal == Barkoder.DecoderType.PharmacodeTwoTrack.getValue()) {
 
         try {
           final Barkoder.SpecificConfig specificConfig = BarkoderUtil.getSpecificConfigRefFromBarcodeTypeOrdinal(barcodeTypeOrdinal,
@@ -2364,12 +2749,6 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
   private void getResultConfirmationMinDurationMs(CallbackContext callbackContext) {
     this.cordova.getActivity().runOnUiThread(() -> {
       callbackContext.success(barkoderView.config.getResultConfirmationMinDurationMs());
-    });
-  }
-
-  private void getResultConfirmationResetOnNewBarcodeMs(CallbackContext callbackContext) {
-    this.cordova.getActivity().runOnUiThread(() -> {
-      callbackContext.success(barkoderView.config.getResultConfirmationResetOnNewBarcodeMs());
     });
   }
 
@@ -2663,5 +3042,849 @@ public class BarkoderScanner extends CordovaPlugin implements BarkoderResultCall
     return (int) (pixels * scale + 0.5f);
   }
 
+  private void setLocationCornerRadius(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    float value = (float) args.getDouble(0);
 
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.locationCornerRadius = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setShowFrameCandidates(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.showFrameCandidates(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setAutoBoostEnabled(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      BarkoderConfig.SetAutoBoostEnabled(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setResultConfirmationResetOnNewBarcodeMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.setResultConfirmationResetOnNewBarcodeMs(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setScanLayout(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    String value = args.getString(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().scanLayout = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARUseGyroscope(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().setUseGyroscope(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setARHideOutsideScanArea(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().setHideOutsideScanArea(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setARCornerRadius(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    float value = (float) args.getDouble(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().cornerRadius = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARScanLayoutAutoAccept(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().setScanLayoutAutoAccept(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setARScanLayoutTextInside(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().setScanLayoutTextInside(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setARLocationTransitionAcceleration(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    float value = (float) args.getDouble(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().setLocationTransitionAcceleration(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setARLocationTransitionDeceleration(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    float value = (float) args.getDouble(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().setLocationTransitionDeceleration(value);
+      callbackContext.success();
+    });
+  }
+
+  private void setARAppearDurationMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().appearDurationMs = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARAppearStartPercent(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().appearStartPercent = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARAppearCurve(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().appearCurve = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARRevealMaxSpeedPercent(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    float value = (float) args.getDouble(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().revealMaxSpeedPercent = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARGlideMaxJump(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    float value = (float) args.getDouble(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().glideMaxJump = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARSkipTrackedRegions(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().skipTrackedRegions = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARSkipRefreshMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().skipRefreshMs = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARSkipMaxResults(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().skipMaxResults = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARSkipMaxSpeedPercent(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    float value = (float) args.getDouble(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().skipMaxSpeedPercent = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARSkipLookWhileMoving(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().skipLookWhileMoving = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARShowSkippedShade(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    boolean value = args.getBoolean(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().showSkippedShade = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARPredictionMaxMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().predictionMaxMs = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setARDecodingTimeoutMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getArConfig().decodingTimeoutMs = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setQrEffort(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().QR.effort = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setQrSmartGrid(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().QR.smartGrid = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setQrDeblur(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().QR.deblur = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setDatamatrixEffort(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().Datamatrix.effort = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setDatamatrixSmartGrid(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().Datamatrix.smartGrid = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setDatamatrixDeblur(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().Datamatrix.deblur = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setPdf417Effort(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().PDF417.effort = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setPdf417Deblur(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().PDF417.deblur = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setAztecSmartGrid(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().Aztec.smartGrid = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setAztecDeblur(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().Aztec.deblur = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setCode128Deblur(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().code128Deblur = value;
+      callbackContext.success();
+    });
+  }
+
+  private void setDecodingTimeoutMs(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int value = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().decodingTimeoutMs = value;
+      callbackContext.success();
+    });
+  }
+
+  private void getLocationCornerRadius(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.locationCornerRadius));
+    });
+  }
+
+  private void getShowFrameCandidates(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.isShowFrameCandidatesEnabled()));
+    });
+  }
+
+  private void isAutoBoostEnabled(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(BarkoderConfig.IsAutoBoostEnabled()));
+    });
+  }
+
+  private void getResultConfirmationResetOnNewBarcodeMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getResultConfirmationResetOnNewBarcodeMs());
+    });
+  }
+
+  private void getScanLayout(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().scanLayout);
+    });
+  }
+
+  private void getARUseGyroscope(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().isUseGyroscope()));
+    });
+  }
+
+  private void getARHideOutsideScanArea(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().isHideOutsideScanArea()));
+    });
+  }
+
+  private void getARCornerRadius(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().cornerRadius));
+    });
+  }
+
+  private void getARScanLayoutAutoAccept(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().isScanLayoutAutoAccept()));
+    });
+  }
+
+  private void getARScanLayoutTextInside(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().isScanLayoutTextInside()));
+    });
+  }
+
+  private void getARLocationTransitionAcceleration(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().getLocationTransitionAcceleration()));
+    });
+  }
+
+  private void getARLocationTransitionDeceleration(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().getLocationTransitionDeceleration()));
+    });
+  }
+
+  private void getARAppearDurationMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getArConfig().appearDurationMs);
+    });
+  }
+
+  private void getARAppearStartPercent(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getArConfig().appearStartPercent);
+    });
+  }
+
+  private void getARAppearCurve(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getArConfig().appearCurve);
+    });
+  }
+
+  private void getARRevealMaxSpeedPercent(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().revealMaxSpeedPercent));
+    });
+  }
+
+  private void getARGlideMaxJump(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().glideMaxJump));
+    });
+  }
+
+  private void getARSkipTrackedRegions(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().skipTrackedRegions));
+    });
+  }
+
+  private void getARSkipRefreshMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getArConfig().skipRefreshMs);
+    });
+  }
+
+  private void getARSkipMaxResults(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getArConfig().skipMaxResults);
+    });
+  }
+
+  private void getARSkipMaxSpeedPercent(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().skipMaxSpeedPercent));
+    });
+  }
+
+  private void getARSkipLookWhileMoving(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().skipLookWhileMoving));
+    });
+  }
+
+  private void getARShowSkippedShade(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(String.valueOf(barkoderView.config.getArConfig().showSkippedShade));
+    });
+  }
+
+  private void getARPredictionMaxMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getArConfig().predictionMaxMs);
+    });
+  }
+
+  private void getARDecodingTimeoutMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getArConfig().decodingTimeoutMs);
+    });
+  }
+
+  private void getQrEffort(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().QR.effort);
+    });
+  }
+
+  private void getQrSmartGrid(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().QR.smartGrid);
+    });
+  }
+
+  private void getQrDeblur(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().QR.deblur);
+    });
+  }
+
+  private void getDatamatrixEffort(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().Datamatrix.effort);
+    });
+  }
+
+  private void getDatamatrixSmartGrid(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().Datamatrix.smartGrid);
+    });
+  }
+
+  private void getDatamatrixDeblur(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().Datamatrix.deblur);
+    });
+  }
+
+  private void getPdf417Effort(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().PDF417.effort);
+    });
+  }
+
+  private void getPdf417Deblur(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().PDF417.deblur);
+    });
+  }
+
+  private void getAztecSmartGrid(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().Aztec.smartGrid);
+    });
+  }
+
+  private void getAztecDeblur(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().Aztec.deblur);
+    });
+  }
+
+  private void getCode128Deblur(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().code128Deblur);
+    });
+  }
+
+  private void getDecodingTimeoutMs(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(barkoderView.config.getDecoderConfig().decodingTimeoutMs);
+    });
+  }
+
+  private void checkScanLayout(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    callbackContext.success(Barkoder.CheckScanLayout(args.getString(0)));
+  }
+
+  private void resetScanLayout(JSONArray args, CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.resetScanLayout();
+      callbackContext.success();
+    });
+  }
+
+  private void acceptScanLayout(JSONArray args, CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.acceptScanLayout();
+      callbackContext.success();
+    });
+  }
+
+  private void configureScanLayoutButtons(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    JSONObject options = args.optJSONObject(0);
+    if (options == null) options = new JSONObject();
+
+    final boolean visible = options.optBoolean("visible", true);
+
+    // The frame and corner radius come in points; the SDK lays the buttons out in pixels
+    final float density = this.cordova.getActivity().getResources().getDisplayMetrics().density;
+    RectF frame = null;
+    JSONObject frameObject = options.optJSONObject("frame");
+    if (frameObject != null) {
+      float x = (float) frameObject.getDouble("x");
+      float y = (float) frameObject.getDouble("y");
+      float width = (float) frameObject.getDouble("width");
+      float height = (float) frameObject.getDouble("height");
+      frame = new RectF(x * density, y * density, (x + width) * density, (y + height) * density);
+    }
+
+    // A null title or icon, and a 0 color, keep the SDK's default
+    final String[] titles = { stringOrNull(options, "resetTitle"), stringOrNull(options, "acceptTitle") };
+    final Drawable[] icons = { drawableOrNull(stringOrNull(options, "resetIcon")), drawableOrNull(stringOrNull(options, "acceptIcon")) };
+    final int titleColor = colorOrDefault(stringOrNull(options, "titleColor"));
+    final int[] colors = {
+      colorOrDefault(stringOrNull(options, "resetColor")),
+      colorOrDefault(stringOrNull(options, "acceptColorWaiting")),
+      colorOrDefault(stringOrNull(options, "acceptColorRequired")),
+      colorOrDefault(stringOrNull(options, "acceptColorComplete"))
+    };
+    final float cornerRadiusPixels = options.has("cornerRadius") && !options.isNull("cornerRadius")
+      ? (float) options.getDouble("cornerRadius") * density : -1f;
+    final RectF buttonsFrame = frame;
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.configureScanLayoutButtons(visible, buttonsFrame, titles, icons, titleColor, colors, cornerRadiusPixels,
+        state -> cordova.getActivity().runOnUiThread(() -> {
+          webView.loadUrl("javascript:cordova.fireDocumentEvent('barkoderScanLayoutStateChangedEvent', "
+            + BarkoderUtil.scanLayoutStateToJson(state) + ")");
+        }));
+      callbackContext.success();
+    });
+  }
+
+  private void setRoiExposureMetering(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int sizePercent = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.setROIExposureMetering(sizePercent);
+      callbackContext.success();
+    });
+  }
+
+  private void setOcrTextLanguages(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    JSONArray values = args.getJSONArray(0);
+    String[] languages = new String[values.length()];
+    for (int i = 0; i < values.length(); i++) {
+      languages[i] = values.getString(i);
+    }
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      barkoderView.config.getDecoderConfig().OCRText.languages = languages;
+      callbackContext.success();
+    });
+  }
+
+  private void addMLModelFile(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    StringBuilder error = new StringBuilder();
+    int result = Barkoder.AddMLModelFile(mlModelTypeOf(args.getInt(0)), args.getString(1), args.isNull(2) ? null : args.getString(2), error);
+    callbackContext.success(mlModelResult(result, error));
+  }
+
+  private void addMLModelData(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    byte[] data;
+    try {
+      data = android.util.Base64.decode(args.getString(1), android.util.Base64.DEFAULT);
+    } catch (IllegalArgumentException ex) {
+      callbackContext.error("Missing or invalid argument: base64");
+      return;
+    }
+    StringBuilder error = new StringBuilder();
+    int result = Barkoder.AddMLModelData(mlModelTypeOf(args.getInt(0)), data, args.isNull(2) ? null : args.getString(2), error);
+    callbackContext.success(mlModelResult(result, error));
+  }
+
+  private void addMLModelFolder(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    StringBuilder error = new StringBuilder();
+    int result = Barkoder.AddMLModelFolder(mlModelTypeOf(args.getInt(0)), args.getString(1), error);
+    callbackContext.success(mlModelResult(result, error));
+  }
+
+  private void setMLModel(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    StringBuilder error = new StringBuilder();
+    int result = Barkoder.SetMLModel(mlModelTypeOf(args.getInt(0)), args.getInt(1), error);
+    callbackContext.success(mlModelResult(result, error));
+  }
+
+  private void setMLModelByName(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    StringBuilder error = new StringBuilder();
+    int result = Barkoder.SetMLModelByName(mlModelTypeOf(args.getInt(0)), args.getString(1), error);
+    callbackContext.success(mlModelResult(result, error));
+  }
+
+  private void getOcrTextLanguages(CallbackContext callbackContext) {
+    this.cordova.getActivity().runOnUiThread(() -> {
+      String[] languages = barkoderView.config.getDecoderConfig().OCRText.languages;
+      callbackContext.success(new JSONArray(languages != null ? Arrays.asList(languages) : new ArrayList<String>()));
+    });
+  }
+
+  private void getAvailableTextLanguages(CallbackContext callbackContext) {
+    String[] languages = Barkoder.GetAvailableTextLanguages();
+    callbackContext.success(new JSONArray(languages != null ? Arrays.asList(languages) : new ArrayList<String>()));
+  }
+
+  private void getMLModelCount(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    callbackContext.success(Barkoder.GetMLModelCount(mlModelTypeOf(args.getInt(0))));
+  }
+
+  private void getMLModelInfo(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    // The SDK gives the model's information as JSON; null for a wrong index
+    String info = Barkoder.GetMLModelInfo(mlModelTypeOf(args.getInt(0)), args.getInt(1));
+    if (info != null && !info.isEmpty()) {
+      callbackContext.success(new JSONObject(info));
+    } else {
+      callbackContext.sendPluginResult(new PluginResult(PluginResult.Status.OK, (String) null));
+    }
+  }
+
+  private void getMLModel(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    callbackContext.success(Barkoder.GetMLModel(mlModelTypeOf(args.getInt(0))));
+  }
+
+  private void setBarcodeTypeDecodingMethod(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int barcodeTypeOrdinal = args.getInt(0);
+    Barkoder.DecodingMethod method = decodingMethodOf(args.getInt(1));
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      try {
+        final Barkoder.SpecificConfig specificConfig = BarkoderUtil.getSpecificConfigRefFromBarcodeTypeOrdinal(barcodeTypeOrdinal,
+                barkoderView.config.getDecoderConfig());
+
+        if (specificConfig != null) {
+          specificConfig.decodingMethod = method;
+          callbackContext.success();
+        } else {
+          callbackContext.error(BarkoderErrors.BARCODE_TYPE_NOT_FOUNDED + "");
+        }
+      } catch (Exception ex) {
+        callbackContext.error(BarkoderErrors.BARCODE_TYPE_NOT_FOUNDED + "Error: " + ex.getMessage());
+      }
+    });
+  }
+
+  private void getBarcodeTypeDecodingMethod(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    int barcodeTypeOrdinal = args.getInt(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      try {
+        final Barkoder.SpecificConfig specificConfig = BarkoderUtil.getSpecificConfigRefFromBarcodeTypeOrdinal(barcodeTypeOrdinal,
+                barkoderView.config.getDecoderConfig());
+
+        if (specificConfig != null) {
+          callbackContext.success(decodingMethodValue(specificConfig.decodingMethod));
+        } else {
+          callbackContext.error(BarkoderErrors.BARCODE_TYPE_NOT_FOUNDED + "");
+        }
+      } catch (Exception ex) {
+        callbackContext.error(BarkoderErrors.BARCODE_TYPE_NOT_FOUNDED + "Error: " + ex.getMessage());
+      }
+    });
+  }
+
+  private void setCustomOptionString(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    String option = args.getString(0);
+    String value = args.getString(1);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      callbackContext.success(Barkoder.SetCustomOptionString(barkoderView.config.getDecoderConfig(), option, value));
+    });
+  }
+
+  private void getCustomOptionString(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    String option = args.getString(0);
+
+    this.cordova.getActivity().runOnUiThread(() -> {
+      String value = Barkoder.GetCustomOptionString(barkoderView.config.getDecoderConfig(), option);
+      callbackContext.success(value != null ? value : "");
+    });
+  }
+
+  private void setGlobalOption(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    callbackContext.success(Barkoder.SetGlobalOption(globalOptionOf(args.getInt(0)), args.getInt(1)));
+  }
+
+  private void getGlobalOption(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    callbackContext.success(Barkoder.GetGlobalOption(globalOptionOf(args.getInt(0))));
+  }
+
+  private void addMLModelAsset(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    StringBuilder error = new StringBuilder();
+    int result = Barkoder.AddMLModelAsset(this.cordova.getActivity(), mlModelTypeOf(args.getInt(0)), wwwAssetPath(args.getString(1)),
+      args.isNull(2) ? null : args.getString(2), error);
+    callbackContext.success(mlModelResult(result, error));
+  }
+
+  private void addMLModelAssets(JSONArray args, CallbackContext callbackContext) throws JSONException {
+    StringBuilder error = new StringBuilder();
+    int result = Barkoder.AddMLModelAssets(this.cordova.getActivity(), mlModelTypeOf(args.getInt(0)), wwwAssetPath(args.getString(1)), error);
+    callbackContext.success(mlModelResult(result, error));
+  }
+
+  // How a 1D barcode type is read, by its number (BarkoderDecodingMethod)
+  private static Barkoder.DecodingMethod decodingMethodOf(int value) throws JSONException {
+    Barkoder.DecodingMethod[] methods = Barkoder.DecodingMethod.values();
+    if (value < 0 || value >= methods.length) {
+      throw new JSONException("Missing or invalid argument: method");
+    }
+    return methods[value];
+  }
+
+  private static int decodingMethodValue(Barkoder.DecodingMethod method) {
+    return method != null ? method.ordinal() : 0;
+  }
+
+  // A global option of the lib by its number (BarkoderGlobalOption)
+  private static int globalOptionOf(int value) throws JSONException {
+    if (value < Barkoder.Config.GlobalOption_SetMaximumThreads || value > Barkoder.Config.GlobalOption_SetMaximumTotalThreads) {
+      throw new JSONException("Missing or invalid argument: option");
+    }
+    return value;
+  }
+
+  // A path in the app's www folder: Cordova puts it in the APK's assets, under www/
+  private static String wwwAssetPath(String path) {
+    String relative = path;
+    while (relative.startsWith("/")) {
+      relative = relative.substring(1);
+    }
+    return "www/" + relative;
+  }
+
+  // The ML model type by its number (BarkoderMLModelType)
+  private static Barkoder.BKModelType mlModelTypeOf(int value) throws JSONException {
+    for (Barkoder.BKModelType type : Barkoder.BKModelType.values()) {
+      if (type.getValue() == value) {
+        return type;
+      }
+    }
+    throw new JSONException("Missing or invalid argument: type");
+  }
+
+  // The result of an ML model call: the SDK's number and its error text
+  private static JSONObject mlModelResult(int result, StringBuilder error) throws JSONException {
+    JSONObject resultJson = new JSONObject();
+    resultJson.put("result", result);
+    resultJson.put("error", error.toString());
+    return resultJson;
+  }
+
+  // A hex color, or 0 (the SDK's default) when it's missing or not a color
+  private static int colorOrDefault(String hexColor) {
+    Integer color = BarkoderUtil.hexColorToIntColorOrNull(hexColor);
+    return color != null ? color : 0;
+  }
+
+  private static String stringOrNull(JSONObject object, String key) {
+    return object.has(key) && !object.isNull(key) ? object.optString(key) : null;
+  }
+
+  private Drawable drawableOrNull(String base64) {
+    Bitmap bitmap = BarkoderUtil.decodeBase64BitmapOrNull(base64);
+    return bitmap != null ? new BitmapDrawable(this.cordova.getActivity().getResources(), bitmap) : null;
+  }
 }

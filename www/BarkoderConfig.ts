@@ -93,7 +93,15 @@ export enum BarcodeType {
   kix,
   japanesePost,
   maxiCode,
-  ocrText
+  ocrText,
+  rmqr = 41,
+  pharmacode = 42,
+  pharmacodeTwoTrack = 43,
+  upu4State = 44,
+  canadaPost = 45,
+  hanXin = 46,
+  mailmark = 47,
+  cepnet = 48,
 }
 
 export enum BarkoderARMode {
@@ -119,6 +127,44 @@ export enum BarkoderARHeaderShowMode {
   never,
   always,
   onSelected
+}
+
+export enum BarkoderScanLayoutAcceptState {
+  waiting,
+  required,
+  complete,
+}
+
+export enum BarkoderMLModelType {
+  locator = 0,
+  mrzOcr = 1,
+}
+
+/**
+ * How a 1D barcode type is read (setBarcodeTypeDecodingMethod); barcode types that aren't 1D ignore it.
+ */
+export enum BarkoderDecodingMethod {
+  /** The SDK's choice (default) */
+  automatic = 0,
+  segmented = 1,
+  line = 2,
+  lineAndSegmented = 3,
+}
+
+/**
+ * Global options of the barKoder lib (setGlobalOption / getGlobalOption); they apply to every scanner in the app.
+ */
+export enum BarkoderGlobalOption {
+  /** ML locator input size at decoding speed fast: long side in pixels (64-2048, rounded up to 32; 0 = built-in). Set before the scanner starts */
+  mlInputSizeFast = 7,
+  /** The same at decoding speed normal */
+  mlInputSizeNormal = 8,
+  /** The same at decoding speed slow */
+  mlInputSizeSlow = 9,
+  /** The same at decoding speed rigorous */
+  mlInputSizeRigorous = 10,
+  /** All CPU threads for decoding together (1-64; default 4, at most the cores; 0 = no limit) */
+  maximumTotalThreads = 11,
 }
 
 export class BarkoderConfig {
@@ -149,6 +195,9 @@ export class BarkoderConfig {
   resultConfirmationTimeoutMs?: number;
   resultConfirmationMinDurationMs?: number;
   resultConfirmationResetOnNewBarcodeMs?: number;
+  locationCornerRadius?: number;
+  showFrameCandidates?: boolean;
+  autoBoostEnabled?: boolean;
   decoder?: DekoderConfig;
   arConfig?: BarkoderARConfig;
 
@@ -159,7 +208,7 @@ export class BarkoderConfig {
 }
 
 export class DekoderConfig {
-  aztec?: BarcodeConfig;
+  aztec?: AztecBarcodeConfig;
   aztecCompact?: BarcodeConfig;
   qr?: QRBarcodeConfig;
   qrMicro?: BarcodeConfigWithDpmMode;
@@ -174,9 +223,9 @@ export class DekoderConfig {
   upcE1?: BarcodeConfig;
   ean13?: BarcodeConfig;
   ean8?: BarcodeConfig;
-  pdf417?: BarcodeConfig;
+  pdf417?: PDF417BarcodeConfig;
   pdf417Micro?: BarcodeConfig;
-  datamatrix?: BarcodeConfigWithDpmMode;
+  datamatrix?: DatamatrixBarcodeConfig;
   code25?: BarcodeConfig;
   interleaved25?: BarcodeConfig;
   itf14?: BarcodeConfig;
@@ -200,6 +249,14 @@ export class DekoderConfig {
   japanesePost?: BarcodeConfig;
   maxiCode?: BarcodeConfig;
   ocrText?: BarcodeConfig;
+  rmqr?: BarcodeConfig;
+  pharmacode?: BarcodeConfigWithLength;
+  pharmacodeTwoTrack?: BarcodeConfigWithLength;
+  upu4State?: BarcodeConfig;
+  canadaPost?: BarcodeConfig;
+  hanXin?: BarcodeConfig;
+  mailmark?: BarcodeConfig;
+  cepnet?: BarcodeConfig;
   general?: GeneralSettings;
 
   constructor(config: Partial<DekoderConfig>) {
@@ -234,6 +291,26 @@ export class BarkoderARConfig {
   headerTextFormat?: string;
   returnOnlyMatchedResults?: boolean;
   displayOnlyMatchedResults?: boolean;
+  useGyroscope?: boolean;
+  hideOutsideScanArea?: boolean;
+  cornerRadius?: number;
+  scanLayoutAutoAccept?: boolean;
+  scanLayoutTextInside?: boolean;
+  locationTransitionAcceleration?: number;
+  locationTransitionDeceleration?: number;
+  appearDurationMs?: number;
+  appearStartPercent?: number;
+  appearCurve?: number;
+  revealMaxSpeedPercent?: number;
+  glideMaxJump?: number;
+  skipTrackedRegions?: boolean;
+  skipRefreshMs?: number;
+  skipMaxResults?: number;
+  skipMaxSpeedPercent?: number;
+  skipLookWhileMoving?: boolean;
+  showSkippedShade?: boolean;
+  predictionMaxMs?: number;
+  decodingTimeoutMs?: number;
   
   constructor(config: Partial<BarkoderARConfig>) {
     Object.assign(this, config);
@@ -331,6 +408,9 @@ export class QRBarcodeConfig {
   enabled?: boolean;
   dpmMode?: number;
   multiPartMerge?: boolean;
+  effort?: number;
+  smartGrid?: number;
+  deblur?: number;
   minLength?: number;
   maxLength?: number;
 
@@ -341,6 +421,45 @@ export class QRBarcodeConfig {
   setLengthRange(minLength: number, maxLength: number) {
     this.minLength = minLength;
     this.maxLength = maxLength;
+  }
+}
+
+export class DatamatrixBarcodeConfig {
+  enabled?: boolean;
+  dpmMode?: number;
+  minLength?: number;
+  maxLength?: number;
+  effort?: number;
+  smartGrid?: number;
+  deblur?: number;
+
+  constructor(config: Partial<DatamatrixBarcodeConfig>) {
+    Object.assign(this, config);
+  }
+
+  setLengthRange(minLength: number, maxLength: number) {
+    this.minLength = minLength;
+    this.maxLength = maxLength;
+  }
+}
+
+export class PDF417BarcodeConfig {
+  enabled?: boolean;
+  effort?: number;
+  deblur?: number;
+
+  constructor(config: Partial<PDF417BarcodeConfig>) {
+    Object.assign(this, config);
+  }
+}
+
+export class AztecBarcodeConfig {
+  enabled?: boolean;
+  smartGrid?: number;
+  deblur?: number;
+
+  constructor(config: Partial<AztecBarcodeConfig>) {
+    Object.assign(this, config);
   }
 }
 
@@ -372,6 +491,9 @@ export class GeneralSettings {
   multicodeCachingEnabled?: boolean;
   upcEanDeblur?: boolean;
   enableMisshaped1D?: boolean;
+  code128Deblur?: number;
+  decodingTimeoutMs?: number;
+  scanLayout?: string;
   matchFilter?: string;
   returnOnlyMatchedResults?: boolean;
 
@@ -452,5 +574,23 @@ export class DecoderResult {
 
   private convertToBase64(data: string | null | undefined): string | null {
     return data ? `data:image/jpeg;base64,${data}` : null;
+  }
+}
+
+export class BarkoderScanLayoutState {
+  acceptState: BarkoderScanLayoutAcceptState;
+  canReset: boolean;
+  fieldsRead: number;
+  fieldCount: number;
+  missing: string[];
+  label: DecoderResult | null;
+
+  constructor(stateMap: Record<string, any>) {
+    this.acceptState = stateMap['acceptState'];
+    this.canReset = stateMap['canReset'];
+    this.fieldsRead = stateMap['fieldsRead'];
+    this.fieldCount = stateMap['fieldCount'];
+    this.missing = Array.isArray(stateMap['missing']) ? stateMap['missing'] : [];
+    this.label = stateMap['label'] ? new DecoderResult(stateMap['label']) : null;
   }
 }

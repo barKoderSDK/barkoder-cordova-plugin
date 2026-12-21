@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import com.barkoder.Barkoder;
 import com.barkoder.BarkoderHelper;
 import com.barkoder.BarkoderLog;
+import com.barkoder.ScanLayoutState;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -20,6 +21,30 @@ import java.util.Objects;
 public class BarkoderUtil {
   private static final String TAG = BarkoderUtil.class.getSimpleName();
 
+  // The state of the scan layout buttons as JSON, for barkoderScanLayoutStateChangedEvent. The label is a decoder
+  // result like the ones in the scanning results
+  static String scanLayoutStateToJson(ScanLayoutState state) {
+    JSONObject stateJson = new JSONObject();
+
+    try {
+      stateJson.put("acceptState", state.acceptState.ordinal());
+      stateJson.put("canReset", state.canReset);
+      stateJson.put("fieldsRead", state.fieldsRead);
+      stateJson.put("fieldCount", state.fieldCount);
+      stateJson.put("missing", new JSONArray(state.missing));
+
+      Object label = JSONObject.NULL;
+      if (state.label != null) {
+        label = barkoderResultsToJSON(new Barkoder.Result[]{ state.label }, null, null).getJSONArray("decoderResults").get(0);
+      }
+      stateJson.put("label", label);
+    } catch (JSONException ex) {
+      BarkoderLog.d(TAG, ex.getMessage());
+    }
+
+    return stateJson.toString();
+  }
+
   static JSONObject barkoderResultsToJSON(Barkoder.Result[] results, Bitmap[] thumbnails, Bitmap resultImage) {
     JSONObject barkoderResultJson = new JSONObject();
     JSONArray resultsArray = new JSONArray();
@@ -29,7 +54,7 @@ public class BarkoderUtil {
       for (Barkoder.Result decoderResult : results) {
         JSONObject resultJson = new JSONObject();
 
-        resultJson.put("barcodeType", decoderResult.barcodeType.ordinal());
+        resultJson.put("barcodeType", decoderResult.barcodeType.getValue());
         resultJson.put("barcodeTypeName", decoderResult.barcodeTypeName);
         resultJson.put("binaryDataAsBase64", Base64.encodeToString(decoderResult.binaryData, Base64.NO_WRAP));
         resultJson.put("textualData", decoderResult.textualData);
@@ -219,6 +244,22 @@ public class BarkoderUtil {
                 return decoderConfig.MaxiCode;
             case OCRText:
                 return decoderConfig.OCRText;
+            case RMQR:
+                return decoderConfig.RMQR;
+            case Pharmacode:
+                return decoderConfig.Pharmacode;
+            case PharmacodeTwoTrack:
+                return decoderConfig.PharmacodeTwoTrack;
+            case UPU4State:
+                return decoderConfig.UPU4State;
+            case CanadaPost:
+                return decoderConfig.CanadaPost;
+            case HanXin:
+                return decoderConfig.HanXin;
+            case Mailmark:
+                return decoderConfig.Mailmark;
+            case CEPNet:
+                return decoderConfig.CEPNet;
         }
         return null;
     }

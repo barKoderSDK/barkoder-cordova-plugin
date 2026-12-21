@@ -1,6 +1,6 @@
 {
   "name": "barkoder-cordova",
-  "version": "1.7.5",
+  "version": "2.0.37-beta.165",
   "description": "Cordova plugin that connects to barkoderSDK which helps users scan barcodes with mobile devices",
   "cordova": {
     "id": "barkoder-cordova-plugin",

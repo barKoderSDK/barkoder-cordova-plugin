@@ -55,7 +55,6 @@
 - (void)setResultConfirmationCount:(CDVInvokedUrlCommand*)command;
 - (void)setResultConfirmationTimeoutMs:(CDVInvokedUrlCommand*)command;
 - (void)setResultConfirmationMinDurationMs:(CDVInvokedUrlCommand*)command;
-- (void)setResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command;
 - (void)setUpcEanDeblurEnabled:(CDVInvokedUrlCommand*)command;
 - (void)setMisshaped1DEnabled:(CDVInvokedUrlCommand*)command;
 - (void)setEnableVINRestrictions:(CDVInvokedUrlCommand*)command;
@@ -152,7 +151,6 @@
 - (void)getResultConfirmationCount:(CDVInvokedUrlCommand*)command;
 - (void)getResultConfirmationTimeoutMs:(CDVInvokedUrlCommand*)command;
 - (void)getResultConfirmationMinDurationMs:(CDVInvokedUrlCommand*)command;
-- (void)getResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command;
 - (void)isVINRestrictionsEnabled:(CDVInvokedUrlCommand*)command;
 - (void)getBarkoderResolution:(CDVInvokedUrlCommand*)command;
 - (void)getRoiCenterMark:(CDVInvokedUrlCommand*)command;
@@ -222,6 +220,104 @@ typedef NS_ENUM(NSInteger, BarkoderErrors) {
 // Method to get the error message based on the error type
 - (NSString *)barkoderErorrMessage:(BarkoderErrors)error;
 
+- (void)setLocationCornerRadius:(CDVInvokedUrlCommand *)command;
+- (void)getLocationCornerRadius:(CDVInvokedUrlCommand *)command;
+- (void)setShowFrameCandidates:(CDVInvokedUrlCommand *)command;
+- (void)getShowFrameCandidates:(CDVInvokedUrlCommand *)command;
+- (void)setAutoBoostEnabled:(CDVInvokedUrlCommand *)command;
+- (void)isAutoBoostEnabled:(CDVInvokedUrlCommand *)command;
+- (void)setResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command;
+- (void)getResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command;
+- (void)setScanLayout:(CDVInvokedUrlCommand *)command;
+- (void)getScanLayout:(CDVInvokedUrlCommand *)command;
+- (void)setARUseGyroscope:(CDVInvokedUrlCommand *)command;
+- (void)getARUseGyroscope:(CDVInvokedUrlCommand *)command;
+- (void)setARHideOutsideScanArea:(CDVInvokedUrlCommand *)command;
+- (void)getARHideOutsideScanArea:(CDVInvokedUrlCommand *)command;
+- (void)setARCornerRadius:(CDVInvokedUrlCommand *)command;
+- (void)getARCornerRadius:(CDVInvokedUrlCommand *)command;
+- (void)setARScanLayoutAutoAccept:(CDVInvokedUrlCommand *)command;
+- (void)getARScanLayoutAutoAccept:(CDVInvokedUrlCommand *)command;
+- (void)setARScanLayoutTextInside:(CDVInvokedUrlCommand *)command;
+- (void)getARScanLayoutTextInside:(CDVInvokedUrlCommand *)command;
+- (void)setARLocationTransitionAcceleration:(CDVInvokedUrlCommand *)command;
+- (void)getARLocationTransitionAcceleration:(CDVInvokedUrlCommand *)command;
+- (void)setARLocationTransitionDeceleration:(CDVInvokedUrlCommand *)command;
+- (void)getARLocationTransitionDeceleration:(CDVInvokedUrlCommand *)command;
+- (void)setARAppearDurationMs:(CDVInvokedUrlCommand *)command;
+- (void)getARAppearDurationMs:(CDVInvokedUrlCommand *)command;
+- (void)setARAppearStartPercent:(CDVInvokedUrlCommand *)command;
+- (void)getARAppearStartPercent:(CDVInvokedUrlCommand *)command;
+- (void)setARAppearCurve:(CDVInvokedUrlCommand *)command;
+- (void)getARAppearCurve:(CDVInvokedUrlCommand *)command;
+- (void)setARRevealMaxSpeedPercent:(CDVInvokedUrlCommand *)command;
+- (void)getARRevealMaxSpeedPercent:(CDVInvokedUrlCommand *)command;
+- (void)setARGlideMaxJump:(CDVInvokedUrlCommand *)command;
+- (void)getARGlideMaxJump:(CDVInvokedUrlCommand *)command;
+- (void)setARSkipTrackedRegions:(CDVInvokedUrlCommand *)command;
+- (void)getARSkipTrackedRegions:(CDVInvokedUrlCommand *)command;
+- (void)setARSkipRefreshMs:(CDVInvokedUrlCommand *)command;
+- (void)getARSkipRefreshMs:(CDVInvokedUrlCommand *)command;
+- (void)setARSkipMaxResults:(CDVInvokedUrlCommand *)command;
+- (void)getARSkipMaxResults:(CDVInvokedUrlCommand *)command;
+- (void)setARSkipMaxSpeedPercent:(CDVInvokedUrlCommand *)command;
+- (void)getARSkipMaxSpeedPercent:(CDVInvokedUrlCommand *)command;
+- (void)setARSkipLookWhileMoving:(CDVInvokedUrlCommand *)command;
+- (void)getARSkipLookWhileMoving:(CDVInvokedUrlCommand *)command;
+- (void)setARShowSkippedShade:(CDVInvokedUrlCommand *)command;
+- (void)getARShowSkippedShade:(CDVInvokedUrlCommand *)command;
+- (void)setARPredictionMaxMs:(CDVInvokedUrlCommand *)command;
+- (void)getARPredictionMaxMs:(CDVInvokedUrlCommand *)command;
+- (void)setARDecodingTimeoutMs:(CDVInvokedUrlCommand *)command;
+- (void)getARDecodingTimeoutMs:(CDVInvokedUrlCommand *)command;
+- (void)setQrEffort:(CDVInvokedUrlCommand *)command;
+- (void)getQrEffort:(CDVInvokedUrlCommand *)command;
+- (void)setQrSmartGrid:(CDVInvokedUrlCommand *)command;
+- (void)getQrSmartGrid:(CDVInvokedUrlCommand *)command;
+- (void)setQrDeblur:(CDVInvokedUrlCommand *)command;
+- (void)getQrDeblur:(CDVInvokedUrlCommand *)command;
+- (void)setDatamatrixEffort:(CDVInvokedUrlCommand *)command;
+- (void)getDatamatrixEffort:(CDVInvokedUrlCommand *)command;
+- (void)setDatamatrixSmartGrid:(CDVInvokedUrlCommand *)command;
+- (void)getDatamatrixSmartGrid:(CDVInvokedUrlCommand *)command;
+- (void)setDatamatrixDeblur:(CDVInvokedUrlCommand *)command;
+- (void)getDatamatrixDeblur:(CDVInvokedUrlCommand *)command;
+- (void)setPdf417Effort:(CDVInvokedUrlCommand *)command;
+- (void)getPdf417Effort:(CDVInvokedUrlCommand *)command;
+- (void)setPdf417Deblur:(CDVInvokedUrlCommand *)command;
+- (void)getPdf417Deblur:(CDVInvokedUrlCommand *)command;
+- (void)setAztecSmartGrid:(CDVInvokedUrlCommand *)command;
+- (void)getAztecSmartGrid:(CDVInvokedUrlCommand *)command;
+- (void)setAztecDeblur:(CDVInvokedUrlCommand *)command;
+- (void)getAztecDeblur:(CDVInvokedUrlCommand *)command;
+- (void)setCode128Deblur:(CDVInvokedUrlCommand *)command;
+- (void)getCode128Deblur:(CDVInvokedUrlCommand *)command;
+- (void)setDecodingTimeoutMs:(CDVInvokedUrlCommand *)command;
+- (void)getDecodingTimeoutMs:(CDVInvokedUrlCommand *)command;
+- (void)checkScanLayout:(CDVInvokedUrlCommand *)command;
+- (void)resetScanLayout:(CDVInvokedUrlCommand *)command;
+- (void)acceptScanLayout:(CDVInvokedUrlCommand *)command;
+- (void)configureScanLayoutButtons:(CDVInvokedUrlCommand *)command;
+- (void)setRoiExposureMetering:(CDVInvokedUrlCommand *)command;
+- (void)setOcrTextLanguages:(CDVInvokedUrlCommand *)command;
+- (void)addMLModelFile:(CDVInvokedUrlCommand *)command;
+- (void)addMLModelData:(CDVInvokedUrlCommand *)command;
+- (void)addMLModelFolder:(CDVInvokedUrlCommand *)command;
+- (void)setMLModel:(CDVInvokedUrlCommand *)command;
+- (void)setMLModelByName:(CDVInvokedUrlCommand *)command;
+- (void)getOcrTextLanguages:(CDVInvokedUrlCommand *)command;
+- (void)getAvailableTextLanguages:(CDVInvokedUrlCommand *)command;
+- (void)getMLModelCount:(CDVInvokedUrlCommand *)command;
+- (void)getMLModelInfo:(CDVInvokedUrlCommand *)command;
+- (void)getMLModel:(CDVInvokedUrlCommand *)command;
+- (void)setBarcodeTypeDecodingMethod:(CDVInvokedUrlCommand *)command;
+- (void)getBarcodeTypeDecodingMethod:(CDVInvokedUrlCommand *)command;
+- (void)setCustomOptionString:(CDVInvokedUrlCommand *)command;
+- (void)getCustomOptionString:(CDVInvokedUrlCommand *)command;
+- (void)setGlobalOption:(CDVInvokedUrlCommand *)command;
+- (void)getGlobalOption:(CDVInvokedUrlCommand *)command;
+- (void)addMLModelAsset:(CDVInvokedUrlCommand *)command;
+- (void)addMLModelAssets:(CDVInvokedUrlCommand *)command;
 @end
 
 // BarkoderResult delegate
@@ -628,25 +724,44 @@ CDVPluginResult* pluginResult = nil;
     int min = [[command.arguments objectAtIndex:1 ] intValue];
     int max = [[command.arguments objectAtIndex:2 ] intValue];
     
-    DecoderType decoderType = (DecoderType) typeRawValue;
-    SpecificConfig *specificConfig = [[SpecificConfig alloc] initWithDecoderType:decoderType];
+    Config *decoderConfig = barkoderView.config.decoderConfig;
     
-    if (!specificConfig) {
-        [self callbackErrorMessage:command message:[self barkoderErorrMessage:BARCODE_TYPE_NOT_FOUNDED]];
-        return;
-    }
-    
-    switch ([specificConfig decoderType]) {
+    // The range is set on the view's decoder config, so it applies to scanning
+    SpecificConfig *specificConfig = nil;
+    switch ((DecoderType)typeRawValue) {
         case Code128:
+            specificConfig = decoderConfig.code128;
+            break;
         case Code93:
+            specificConfig = decoderConfig.code93;
+            break;
         case Code39:
+            specificConfig = decoderConfig.code39;
+            break;
         case Code11:
+            specificConfig = decoderConfig.code11;
+            break;
         case Msi:
+            specificConfig = decoderConfig.msi;
+            break;
         case Codabar:
-            [specificConfig setLengthRangeWithMinimum:min maximum:max];
-            [self callbackSuccess:command];
+            specificConfig = decoderConfig.codabar;
+            break;
+        case Pharmacode:
+            specificConfig = decoderConfig.pharmacode;
+            break;
+        case PharmacodeTwoTrack:
+            specificConfig = decoderConfig.pharmacodeTwoTrack;
+            break;
         default:
             [self callbackErrorMessage:command message:[self barkoderErorrMessage:BARCODE_TYPE_NOT_SUPPORTED]];
+            return;
+    }
+    
+    if ([specificConfig setLengthRangeWithMinimum:min maximum:max] == 0) {
+        [self callbackSuccess:command];
+    } else {
+        [self callbackErrorMessage:command message:[self barkoderErorrMessage:LENGTH_RANGE_NOT_VALID]];
     }
 }
 
@@ -862,6 +977,30 @@ CDVPluginResult* pluginResult = nil;
         case OCRText:
             decoderConfig.ocrText.enabled = enabled;
             break;
+        case RMQR:
+            decoderConfig.rmqr.enabled = enabled;
+            break;
+        case Pharmacode:
+            decoderConfig.pharmacode.enabled = enabled;
+            break;
+        case PharmacodeTwoTrack:
+            decoderConfig.pharmacodeTwoTrack.enabled = enabled;
+            break;
+        case UPU4State:
+            decoderConfig.upu4State.enabled = enabled;
+            break;
+        case CanadaPost:
+            decoderConfig.canadaPost.enabled = enabled;
+            break;
+        case HanXin:
+            decoderConfig.hanXin.enabled = enabled;
+            break;
+        case Mailmark:
+            decoderConfig.mailmark.enabled = enabled;
+            break;
+        case CEPNet:
+            decoderConfig.cepnet.enabled = enabled;
+            break;
         default:
             [self callbackErrorMessage:command message:[self barkoderErorrMessage:BARCODE_TYPE_NOT_FOUNDED]];
     }
@@ -930,11 +1069,6 @@ CDVPluginResult* pluginResult = nil;
     
     barkoderView.config.resultConfirmationMinDurationMs = resultConfirmationMinDurationMs;
     
-    [self callbackSuccess:command];
-}
-
-- (void)setResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command {
-    barkoderView.config.resultConfirmationResetOnNewBarcodeMs = [[command.arguments objectAtIndex:0] integerValue];
     [self callbackSuccess:command];
 }
 
@@ -1050,6 +1184,7 @@ CDVPluginResult* pluginResult = nil;
             @"iata25", @"matrix25", @"datalogic25", @"coop25", @"code32", @"telepen", @"dotcode",
             @"idDocument", @"databar14", @"databarLimited", @"databarExpanded",
             @"postalIMB", @"postnet", @"planet", @"australianPost", @"royalMail", @"kix", @"japanesePost", @"maxiCode", @"ocrText",
+            @"rmqr", @"pharmacode", @"pharmacodeTwoTrack", @"upu4State", @"canadaPost", @"hanXin", @"mailmark", @"cepnet",
             @"minLength", @"maxLength", @"threadsLimit", @"roiX", @"roiY", @"roiWidth", @"roiHeight"
         ];
         NSArray *values = @[
@@ -1059,6 +1194,7 @@ CDVPluginResult* pluginResult = nil;
             @"IATA 25", @"Matrix 25", @"Datalogic 25", @"COOP 25", @"Code 32", @"Telepen", @"Dotcode",
             @"ID Document", @"Databar 14", @"Databar Limited", @"Databar Expanded",
             @"Postal IMB", @"Postnet", @"Planet", @"Australian Post", @"Royal Mail", @"KIX", @"Japanese Post", @"MaxiCode", @"OCR Text",
+            @"rMQR", @"Pharmacode", @"Pharmacode Two-Track", @"UPU 4-State", @"Canada Post", @"Han Xin", @"Mailmark", @"CEPNet",
             @"minimumLength", @"maximumLength", @"maxThreads", @"roi_x", @"roi_y", @"roi_w", @"roi_h"
         ];
         
@@ -1528,6 +1664,343 @@ CDVPluginResult* pluginResult = nil;
 }
 
 
+- (void)setLocationCornerRadius:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.locationCornerRadius = [[command.arguments objectAtIndex:0] floatValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setShowFrameCandidates:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.showFrameCandidates = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setAutoBoostEnabled:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.autoBoostEnabled = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.resultConfirmationResetOnNewBarcodeMs = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setScanLayout:(CDVInvokedUrlCommand *)command {
+    NSString *value = [command.arguments objectAtIndex:0];
+    if (![value isKindOfClass:[NSString class]]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: value"];
+        return;
+    }
+    barkoderView.config.decoderConfig.scanLayout = value;
+    [self callbackSuccess:command];
+}
+
+- (void)setARUseGyroscope:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.useGyroscope = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARHideOutsideScanArea:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.hideOutsideScanArea = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARCornerRadius:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.cornerRadius = [[command.arguments objectAtIndex:0] floatValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARScanLayoutAutoAccept:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.scanLayoutAutoAccept = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARScanLayoutTextInside:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.scanLayoutTextInside = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARLocationTransitionAcceleration:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.locationTransitionAcceleration = [[command.arguments objectAtIndex:0] floatValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARLocationTransitionDeceleration:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.locationTransitionDeceleration = [[command.arguments objectAtIndex:0] floatValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARAppearDurationMs:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.appearDurationMs = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARAppearStartPercent:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.appearStartPercent = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARAppearCurve:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.appearCurve = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARRevealMaxSpeedPercent:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.revealMaxSpeedPercent = [[command.arguments objectAtIndex:0] floatValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARGlideMaxJump:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.glideMaxJump = [[command.arguments objectAtIndex:0] floatValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARSkipTrackedRegions:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.skipTrackedRegions = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARSkipRefreshMs:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.skipRefreshMs = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARSkipMaxResults:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.skipMaxResults = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARSkipMaxSpeedPercent:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.skipMaxSpeedPercent = [[command.arguments objectAtIndex:0] floatValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARSkipLookWhileMoving:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.skipLookWhileMoving = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARShowSkippedShade:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.showSkippedShade = [[command.arguments objectAtIndex:0] boolValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARPredictionMaxMs:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.predictionMaxMs = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setARDecodingTimeoutMs:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.arConfig.decodingTimeoutMs = [[command.arguments objectAtIndex:0] integerValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setQrEffort:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.qr.effort = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setQrSmartGrid:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.qr.smartGrid = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setQrDeblur:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.qr.deblur = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setDatamatrixEffort:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.datamatrix.effort = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setDatamatrixSmartGrid:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.datamatrix.smartGrid = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setDatamatrixDeblur:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.datamatrix.deblur = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setPdf417Effort:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.PDF417.effort = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setPdf417Deblur:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.PDF417.deblur = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setAztecSmartGrid:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.aztec.smartGrid = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setAztecDeblur:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.aztec.deblur = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setCode128Deblur:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.code128Deblur = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)setDecodingTimeoutMs:(CDVInvokedUrlCommand *)command {
+    barkoderView.config.decoderConfig.decodingTimeoutMs = [[command.arguments objectAtIndex:0] intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)checkScanLayout:(CDVInvokedUrlCommand *)command {
+    NSString *layout = [command.arguments objectAtIndex:0];
+    if (![layout isKindOfClass:[NSString class]]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: layout"];
+        return;
+    }
+    [self callbackSuccessMessage:command message:[Config checkScanLayout:layout]];
+}
+
+- (void)resetScanLayout:(CDVInvokedUrlCommand *)command {
+    [barkoderView resetScanLayout];
+    [self callbackSuccess:command];
+}
+
+- (void)acceptScanLayout:(CDVInvokedUrlCommand *)command {
+    [barkoderView acceptScanLayout];
+    [self callbackSuccess:command];
+}
+
+- (void)configureScanLayoutButtons:(CDVInvokedUrlCommand *)command {
+    NSDictionary *options = [[command.arguments objectAtIndex:0] isKindOfClass:[NSDictionary class]] ? [command.arguments objectAtIndex:0] : @{};
+    
+    NSValue *frame = nil;
+    NSDictionary *frameDictionary = [options[@"frame"] isKindOfClass:[NSDictionary class]] ? options[@"frame"] : nil;
+    if (frameDictionary) {
+        if (![frameDictionary[@"x"] isKindOfClass:[NSNumber class]] || ![frameDictionary[@"y"] isKindOfClass:[NSNumber class]] ||
+            ![frameDictionary[@"width"] isKindOfClass:[NSNumber class]] || ![frameDictionary[@"height"] isKindOfClass:[NSNumber class]]) {
+            [self callbackErrorMessage:command message:@"Missing or invalid argument: frame"];
+            return;
+        }
+        frame = [NSValue valueWithCGRect:CGRectMake([frameDictionary[@"x"] doubleValue], [frameDictionary[@"y"] doubleValue],
+                                                    [frameDictionary[@"width"] doubleValue], [frameDictionary[@"height"] doubleValue])];
+    }
+    
+    // An option left out keeps the SDK's default
+    BOOL visible = [options[@"visible"] isKindOfClass:[NSNumber class]] ? [options[@"visible"] boolValue] : YES;
+    NSString *resetTitle = [options[@"resetTitle"] isKindOfClass:[NSString class]] ? options[@"resetTitle"] : nil;
+    NSString *acceptTitle = [options[@"acceptTitle"] isKindOfClass:[NSString class]] ? options[@"acceptTitle"] : nil;
+    UIImage *resetIcon = [options[@"resetIcon"] isKindOfClass:[NSString class]] ? [self imageFromBase64String:options[@"resetIcon"]] : nil;
+    UIImage *acceptIcon = [options[@"acceptIcon"] isKindOfClass:[NSString class]] ? [self imageFromBase64String:options[@"acceptIcon"]] : nil;
+    NSNumber *cornerRadius = [options[@"cornerRadius"] isKindOfClass:[NSNumber class]] ? options[@"cornerRadius"] : nil;
+    
+    __weak __typeof(self) weakSelf = self;
+    [barkoderView configureScanLayoutButtonsWithVisible:visible
+                                                  frame:frame
+                                             resetTitle:resetTitle
+                                            acceptTitle:acceptTitle
+                                              resetIcon:resetIcon
+                                             acceptIcon:acceptIcon
+                                             titleColor:[self colorFromHexOrNil:options[@"titleColor"]]
+                                             resetColor:[self colorFromHexOrNil:options[@"resetColor"]]
+                                     acceptColorWaiting:[self colorFromHexOrNil:options[@"acceptColorWaiting"]]
+                                    acceptColorRequired:[self colorFromHexOrNil:options[@"acceptColorRequired"]]
+                                    acceptColorComplete:[self colorFromHexOrNil:options[@"acceptColorComplete"]]
+                                           cornerRadius:cornerRadius
+                                         onStateChanged:^(BarkoderScanLayoutState * _Nonnull state) {
+        __strong __typeof(weakSelf) strongSelf = weakSelf;
+        if (!strongSelf) return;
+        NSString *stateJson = [strongSelf scanLayoutStateToJson:state];
+        [strongSelf.commandDelegate evalJs:[NSString stringWithFormat:@"cordova.fireDocumentEvent('barkoderScanLayoutStateChangedEvent', %@)", stateJson]];
+    }];
+    
+    [self callbackSuccess:command];
+}
+
+- (void)setRoiExposureMetering:(CDVInvokedUrlCommand *)command {
+    NSInteger sizePercent = [[command.arguments objectAtIndex:0] integerValue];
+    [barkoderView setROIExposureMeteringWithSizePercent:sizePercent];
+    [self callbackSuccess:command];
+}
+
+- (void)setOcrTextLanguages:(CDVInvokedUrlCommand *)command {
+    NSArray *languages = [command.arguments objectAtIndex:0];
+    if (![languages isKindOfClass:[NSArray class]]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: languages"];
+        return;
+    }
+    for (id language in languages) {
+        if (![language isKindOfClass:[NSString class]]) {
+            [self callbackErrorMessage:command message:@"Missing or invalid argument: languages"];
+            return;
+        }
+    }
+    barkoderView.config.decoderConfig.ocrText.languages = languages;
+    [self callbackSuccess:command];
+}
+
+- (void)addMLModelFile:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    NSString *path = [command.arguments objectAtIndex:1];
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type] || ![path isKindOfClass:[NSString class]]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type, path"];
+        return;
+    }
+    NSString *error = nil;
+    int result = [Config addMLModelFile:type path:path name:[self stringOrNil:[command.arguments objectAtIndex:2]] error:&error];
+    [self callbackSuccessDictionary:command dictionary:[self mlModelResult:result error:error]];
+}
+
+- (void)addMLModelData:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    NSString *base64 = [command.arguments objectAtIndex:1];
+    NSData *data = [base64 isKindOfClass:[NSString class]] ? [[NSData alloc] initWithBase64EncodedString:base64 options:NSDataBase64DecodingIgnoreUnknownCharacters] : nil;
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type] || !data) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type, base64"];
+        return;
+    }
+    NSString *error = nil;
+    int result = [Config addMLModelData:type data:data name:[self stringOrNil:[command.arguments objectAtIndex:2]] error:&error];
+    [self callbackSuccessDictionary:command dictionary:[self mlModelResult:result error:error]];
+}
+
+- (void)addMLModelFolder:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    NSString *path = [command.arguments objectAtIndex:1];
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type] || ![path isKindOfClass:[NSString class]]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type, path"];
+        return;
+    }
+    NSString *error = nil;
+    int result = [Config addMLModelFolder:type path:path error:&error];
+    [self callbackSuccessDictionary:command dictionary:[self mlModelResult:result error:error]];
+}
+
+- (void)setMLModel:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type"];
+        return;
+    }
+    NSString *error = nil;
+    int result = [Config setMLModel:type index:[[command.arguments objectAtIndex:1] intValue] error:&error];
+    [self callbackSuccessDictionary:command dictionary:[self mlModelResult:result error:error]];
+}
+
+- (void)setMLModelByName:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    NSString *name = [command.arguments objectAtIndex:1];
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type] || ![name isKindOfClass:[NSString class]]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type, name"];
+        return;
+    }
+    NSString *error = nil;
+    int result = [Config setMLModelByName:type name:name error:&error];
+    [self callbackSuccessDictionary:command dictionary:[self mlModelResult:result error:error]];
+}
+
 // MARK: - Getters
 
 - (void)isFlashAvailable:(CDVInvokedUrlCommand *)command {
@@ -1639,16 +2112,28 @@ CDVPluginResult* pluginResult = nil;
     switch ([specificConfig decoderType]) {
         case Code128:
             [self callbackSuccessMessage:command message:[NSString stringWithFormat:@"%d, %d", decoderConfig.code128.minimumLength, decoderConfig.code128.maximumLength]];
+            break;
         case Code93:
             [self callbackSuccessMessage:command message:[NSString stringWithFormat:@"%d, %d", decoderConfig.code93.minimumLength, decoderConfig.code93.maximumLength]];
+            break;
         case Code39:
             [self callbackSuccessMessage:command message:[NSString stringWithFormat:@"%d, %d", decoderConfig.code39.minimumLength, decoderConfig.code39.maximumLength]];
+            break;
         case Code11:
             [self callbackSuccessMessage:command message:[NSString stringWithFormat:@"%d, %d", decoderConfig.code11.minimumLength, decoderConfig.code11.maximumLength]];
+            break;
         case Msi:
             [self callbackSuccessMessage:command message:[NSString stringWithFormat:@"%d, %d", decoderConfig.msi.minimumLength, decoderConfig.msi.maximumLength]];
+            break;
         case Codabar:
             [self callbackSuccessMessage:command message:[NSString stringWithFormat:@"%d, %d", decoderConfig.codabar.minimumLength, decoderConfig.codabar.maximumLength]];
+            break;
+        case Pharmacode:
+            [self callbackSuccessMessage:command message:[NSString stringWithFormat:@"%d, %d", decoderConfig.pharmacode.minimumLength, decoderConfig.pharmacode.maximumLength]];
+            break;
+        case PharmacodeTwoTrack:
+            [self callbackSuccessMessage:command message:[NSString stringWithFormat:@"%d, %d", decoderConfig.pharmacodeTwoTrack.minimumLength, decoderConfig.pharmacodeTwoTrack.maximumLength]];
+            break;
         default:
             [self callbackErrorMessage:command message:[self barkoderErorrMessage:BARCODE_TYPE_NOT_SUPPORTED]];
     }
@@ -1822,6 +2307,30 @@ CDVPluginResult* pluginResult = nil;
         case OCRText:
             [self callbackSuccessBoolean:command boolean:decoderConfig.ocrText.enabled];
             break;
+        case RMQR:
+            [self callbackSuccessBoolean:command boolean:decoderConfig.rmqr.enabled];
+            break;
+        case Pharmacode:
+            [self callbackSuccessBoolean:command boolean:decoderConfig.pharmacode.enabled];
+            break;
+        case PharmacodeTwoTrack:
+            [self callbackSuccessBoolean:command boolean:decoderConfig.pharmacodeTwoTrack.enabled];
+            break;
+        case UPU4State:
+            [self callbackSuccessBoolean:command boolean:decoderConfig.upu4State.enabled];
+            break;
+        case CanadaPost:
+            [self callbackSuccessBoolean:command boolean:decoderConfig.canadaPost.enabled];
+            break;
+        case HanXin:
+            [self callbackSuccessBoolean:command boolean:decoderConfig.hanXin.enabled];
+            break;
+        case Mailmark:
+            [self callbackSuccessBoolean:command boolean:decoderConfig.mailmark.enabled];
+            break;
+        case CEPNet:
+            [self callbackSuccessBoolean:command boolean:decoderConfig.cepnet.enabled];
+            break;
         default:
             [self callbackErrorMessage:command message:[self barkoderErorrMessage:BARCODE_TYPE_NOT_FOUNDED]];
     }
@@ -1861,10 +2370,6 @@ CDVPluginResult* pluginResult = nil;
 
 - (void)getResultConfirmationMinDurationMs:(CDVInvokedUrlCommand *)command {
     [self callbackSuccessInt:command value:(int)[barkoderView.config resultConfirmationMinDurationMs]];
-}
-
-- (void)getResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command {
-    [self callbackSuccessInt:command value:(int)barkoderView.config.resultConfirmationResetOnNewBarcodeMs];
 }
 
 - (void)isVINRestrictionsEnabled:(CDVInvokedUrlCommand *)command {
@@ -2053,6 +2558,417 @@ CDVPluginResult* pluginResult = nil;
 
 - (void)getReturnOnlyMatchedResults:(CDVInvokedUrlCommand *)command {
     [self callbackSuccessBoolean:command boolean:barkoderView.config.decoderConfig.returnOnlyMatchedResults];
+}
+
+- (void)getLocationCornerRadius:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessDouble:command value:barkoderView.config.locationCornerRadius];
+}
+
+- (void)getShowFrameCandidates:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.showFrameCandidates];
+}
+
+- (void)isAutoBoostEnabled:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.autoBoostEnabled];
+}
+
+- (void)getResultConfirmationResetOnNewBarcodeMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.resultConfirmationResetOnNewBarcodeMs];
+}
+
+- (void)getScanLayout:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessMessage:command message:barkoderView.config.decoderConfig.scanLayout];
+}
+
+- (void)getARUseGyroscope:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.arConfig.useGyroscope];
+}
+
+- (void)getARHideOutsideScanArea:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.arConfig.hideOutsideScanArea];
+}
+
+- (void)getARCornerRadius:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessDouble:command value:barkoderView.config.arConfig.cornerRadius];
+}
+
+- (void)getARScanLayoutAutoAccept:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.arConfig.scanLayoutAutoAccept];
+}
+
+- (void)getARScanLayoutTextInside:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.arConfig.scanLayoutTextInside];
+}
+
+- (void)getARLocationTransitionAcceleration:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessDouble:command value:barkoderView.config.arConfig.locationTransitionAcceleration];
+}
+
+- (void)getARLocationTransitionDeceleration:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessDouble:command value:barkoderView.config.arConfig.locationTransitionDeceleration];
+}
+
+- (void)getARAppearDurationMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.arConfig.appearDurationMs];
+}
+
+- (void)getARAppearStartPercent:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.arConfig.appearStartPercent];
+}
+
+- (void)getARAppearCurve:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.arConfig.appearCurve];
+}
+
+- (void)getARRevealMaxSpeedPercent:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessDouble:command value:barkoderView.config.arConfig.revealMaxSpeedPercent];
+}
+
+- (void)getARGlideMaxJump:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessDouble:command value:barkoderView.config.arConfig.glideMaxJump];
+}
+
+- (void)getARSkipTrackedRegions:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.arConfig.skipTrackedRegions];
+}
+
+- (void)getARSkipRefreshMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.arConfig.skipRefreshMs];
+}
+
+- (void)getARSkipMaxResults:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.arConfig.skipMaxResults];
+}
+
+- (void)getARSkipMaxSpeedPercent:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessDouble:command value:barkoderView.config.arConfig.skipMaxSpeedPercent];
+}
+
+- (void)getARSkipLookWhileMoving:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.arConfig.skipLookWhileMoving];
+}
+
+- (void)getARShowSkippedShade:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessBoolean:command boolean:barkoderView.config.arConfig.showSkippedShade];
+}
+
+- (void)getARPredictionMaxMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.arConfig.predictionMaxMs];
+}
+
+- (void)getARDecodingTimeoutMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.arConfig.decodingTimeoutMs];
+}
+
+- (void)getQrEffort:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.qr.effort];
+}
+
+- (void)getQrSmartGrid:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.qr.smartGrid];
+}
+
+- (void)getQrDeblur:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.qr.deblur];
+}
+
+- (void)getDatamatrixEffort:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.datamatrix.effort];
+}
+
+- (void)getDatamatrixSmartGrid:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.datamatrix.smartGrid];
+}
+
+- (void)getDatamatrixDeblur:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.datamatrix.deblur];
+}
+
+- (void)getPdf417Effort:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.PDF417.effort];
+}
+
+- (void)getPdf417Deblur:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.PDF417.deblur];
+}
+
+- (void)getAztecSmartGrid:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.aztec.smartGrid];
+}
+
+- (void)getAztecDeblur:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.aztec.deblur];
+}
+
+- (void)getCode128Deblur:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.code128Deblur];
+}
+
+- (void)getDecodingTimeoutMs:(CDVInvokedUrlCommand *)command {
+    [self callbackSuccessInt:command value:(int)barkoderView.config.decoderConfig.decodingTimeoutMs];
+}
+
+- (void)getOcrTextLanguages:(CDVInvokedUrlCommand *)command {
+    NSArray *languages = barkoderView.config.decoderConfig.ocrText.languages ?: @[];
+    pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsArray:languages];
+    [self.commandDelegate sendPluginResult:pluginResult callbackId:command.callbackId];
+}
+
+- (void)getAvailableTextLanguages:(CDVInvokedUrlCommand *)command {
+    pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsArray:[Config getAvailableTextLanguages]];
+    [self.commandDelegate sendPluginResult:pluginResult callbackId:command.callbackId];
+}
+
+- (void)getMLModelCount:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type"];
+        return;
+    }
+    [self callbackSuccessInt:command value:[Config getMLModelCount:type]];
+}
+
+- (void)getMLModelInfo:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type"];
+        return;
+    }
+    // nil for a wrong index
+    NSDictionary *info = [Config getMLModelInfo:type index:[[command.arguments objectAtIndex:1] intValue]];
+    if (info) {
+        [self callbackSuccessDictionary:command dictionary:info];
+    } else {
+        [self callbackSuccess:command];
+    }
+}
+
+- (void)getMLModel:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type"];
+        return;
+    }
+    [self callbackSuccessInt:command value:[Config getMLModel:type]];
+}
+
+- (void)setBarcodeTypeDecodingMethod:(CDVInvokedUrlCommand *)command {
+    id type = [command.arguments objectAtIndex:0];
+    id method = [command.arguments objectAtIndex:1];
+    if (![type isKindOfClass:[NSNumber class]] || ![self isDecodingMethod:method]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type, method"];
+        return;
+    }
+    SpecificConfig *specificConfig = [self specificConfigFor:[type intValue]];
+    if (!specificConfig) {
+        [self callbackErrorMessage:command message:[self barkoderErorrMessage:BARCODE_TYPE_NOT_FOUNDED]];
+        return;
+    }
+    specificConfig.decodingMethod = (DecodingMethod)[method intValue];
+    [self callbackSuccess:command];
+}
+
+- (void)getBarcodeTypeDecodingMethod:(CDVInvokedUrlCommand *)command {
+    id type = [command.arguments objectAtIndex:0];
+    if (![type isKindOfClass:[NSNumber class]]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type"];
+        return;
+    }
+    SpecificConfig *specificConfig = [self specificConfigFor:[type intValue]];
+    if (!specificConfig) {
+        [self callbackErrorMessage:command message:[self barkoderErorrMessage:BARCODE_TYPE_NOT_FOUNDED]];
+        return;
+    }
+    [self callbackSuccessInt:command value:(int)specificConfig.decodingMethod];
+}
+
+- (void)setCustomOptionString:(CDVInvokedUrlCommand *)command {
+    NSString *option = [self stringOrNil:[command.arguments objectAtIndex:0]];
+    NSString *value = [self stringOrNil:[command.arguments objectAtIndex:1]];
+    if (!option || !value) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: option, value"];
+        return;
+    }
+    Config *decoderConfig = barkoderView.config.decoderConfig;
+    [self callbackSuccessInt:command value:decoderConfig ? [decoderConfig setcustomOptionString:option value:value] : -1];
+}
+
+- (void)getCustomOptionString:(CDVInvokedUrlCommand *)command {
+    NSString *option = [self stringOrNil:[command.arguments objectAtIndex:0]];
+    if (!option) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: option"];
+        return;
+    }
+    NSString *value = [barkoderView.config.decoderConfig getcustomOptionString:option];
+    [self callbackSuccessMessage:command message:value ?: @""];
+}
+
+- (void)setGlobalOption:(CDVInvokedUrlCommand *)command {
+    id option = [command.arguments objectAtIndex:0];
+    id value = [command.arguments objectAtIndex:1];
+    if (![self isGlobalOption:option] || ![value isKindOfClass:[NSNumber class]]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: option, value"];
+        return;
+    }
+    [self callbackSuccessInt:command value:[Config setGlobalOption:(GlobalOption)[option intValue] value:[value intValue]]];
+}
+
+- (void)getGlobalOption:(CDVInvokedUrlCommand *)command {
+    id option = [command.arguments objectAtIndex:0];
+    if (![self isGlobalOption:option]) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: option"];
+        return;
+    }
+    [self callbackSuccessInt:command value:[Config getGlobalOption:(GlobalOption)[option intValue]]];
+}
+
+- (void)addMLModelAsset:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    NSString *path = [self stringOrNil:[command.arguments objectAtIndex:1]];
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type] || !path) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type, path"];
+        return;
+    }
+    NSString *error = nil;
+    int result = [Config addMLModelFile:type path:[self wwwAssetPath:path] name:[self stringOrNil:[command.arguments objectAtIndex:2]] error:&error];
+    [self callbackSuccessDictionary:command dictionary:[self mlModelResult:result error:error]];
+}
+
+- (void)addMLModelAssets:(CDVInvokedUrlCommand *)command {
+    BKModelType type;
+    NSString *path = [self stringOrNil:[command.arguments objectAtIndex:1]];
+    if (![self mlModelType:[command.arguments objectAtIndex:0] type:&type] || !path) {
+        [self callbackErrorMessage:command message:@"Missing or invalid argument: type, path"];
+        return;
+    }
+    NSString *error = nil;
+    int result = [Config addMLModelFolder:type path:[self wwwAssetPath:path] error:&error];
+    [self callbackSuccessDictionary:command dictionary:[self mlModelResult:result error:error]];
+}
+
+- (void)callbackSuccessDictionary:(CDVInvokedUrlCommand*)command dictionary:(NSDictionary*)dictionary {
+    pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsDictionary:dictionary];
+    [self.commandDelegate sendPluginResult:pluginResult callbackId:command.callbackId];
+}
+
+// The ML model type by its number (BarkoderMLModelType); NO for an unknown number
+- (BOOL)mlModelType:(id)value type:(BKModelType *)type {
+    if (![value isKindOfClass:[NSNumber class]]) return NO;
+    switch ([value integerValue]) {
+        case BKModelTypeLocator:
+            *type = BKModelTypeLocator;
+            return YES;
+        case BKModelTypeMrzOcr:
+            *type = BKModelTypeMrzOcr;
+            return YES;
+        default:
+            return NO;
+    }
+}
+
+// The result of an ML model call: the SDK's number and its error text
+- (NSDictionary *)mlModelResult:(int)result error:(NSString *)error {
+    return @{ @"result": @(result), @"error": error ?: @"" };
+}
+
+- (NSString *)stringOrNil:(id)value {
+    return [value isKindOfClass:[NSString class]] ? value : nil;
+}
+
+// The decoder config of a barcode type (BarcodeType number) inside the scanner's config; nil for an unknown number
+- (SpecificConfig *)specificConfigFor:(int)typeRawValue {
+    Config *decoderConfig = barkoderView.config.decoderConfig;
+    if (!decoderConfig || typeRawValue < 0) return nil;
+    switch ((DecoderType)typeRawValue) {
+        case Aztec: return decoderConfig.aztec;
+        case AztecCompact: return decoderConfig.aztecCompact;
+        case QR: return decoderConfig.qr;
+        case QRMicro: return decoderConfig.qrMicro;
+        case Code128: return decoderConfig.code128;
+        case Code93: return decoderConfig.code93;
+        case Code39: return decoderConfig.code39;
+        case Codabar: return decoderConfig.codabar;
+        case Code11: return decoderConfig.code11;
+        case Msi: return decoderConfig.msi;
+        case UpcA: return decoderConfig.upcA;
+        case UpcE: return decoderConfig.upcE;
+        case UpcE1: return decoderConfig.upcE1;
+        case Ean13: return decoderConfig.ean13;
+        case Ean8: return decoderConfig.ean8;
+        case PDF417: return decoderConfig.PDF417;
+        case PDF417Micro: return decoderConfig.PDF417Micro;
+        case Datamatrix: return decoderConfig.datamatrix;
+        case Code25: return decoderConfig.code25;
+        case Interleaved25: return decoderConfig.interleaved25;
+        case ITF14: return decoderConfig.itf14;
+        case IATA25: return decoderConfig.iata25;
+        case Matrix25: return decoderConfig.matrix25;
+        case Datalogic25: return decoderConfig.datalogic25;
+        case COOP25: return decoderConfig.coop25;
+        case Code32: return decoderConfig.code32;
+        case Telepen: return decoderConfig.telepen;
+        case Dotcode: return decoderConfig.dotcode;
+        case IDDocument: return decoderConfig.idDocument;
+        case Databar14: return decoderConfig.databar14;
+        case DatabarLimited: return decoderConfig.databarLimited;
+        case DatabarExpanded: return decoderConfig.databarExpanded;
+        case PostalIMB: return decoderConfig.postalIMB;
+        case Postnet: return decoderConfig.postnet;
+        case Planet: return decoderConfig.planet;
+        case AustralianPost: return decoderConfig.australianPost;
+        case RoyalMail: return decoderConfig.royalMail;
+        case KIX: return decoderConfig.kix;
+        case JapanesePost: return decoderConfig.japanesePost;
+        case MaxiCode: return decoderConfig.maxiCode;
+        case OCRText: return decoderConfig.ocrText;
+        case RMQR: return decoderConfig.rmqr;
+        case Pharmacode: return decoderConfig.pharmacode;
+        case PharmacodeTwoTrack: return decoderConfig.pharmacodeTwoTrack;
+        case UPU4State: return decoderConfig.upu4State;
+        case CanadaPost: return decoderConfig.canadaPost;
+        case HanXin: return decoderConfig.hanXin;
+        case Mailmark: return decoderConfig.mailmark;
+        case CEPNet: return decoderConfig.cepnet;
+        default: return nil;
+    }
+}
+
+// How a 1D barcode type is read (BarkoderDecodingMethod)
+- (BOOL)isDecodingMethod:(id)value {
+    return [value isKindOfClass:[NSNumber class]] && [value intValue] >= DecodingMethod_Default && [value intValue] <= DecodingMethod_LineAndSegmented;
+}
+
+// A global option of the lib (BarkoderGlobalOption)
+- (BOOL)isGlobalOption:(id)value {
+    return [value isKindOfClass:[NSNumber class]] && [value intValue] >= GlobalOption_SetMaximumThreads && [value intValue] <= GlobalOption_SetMaximumTotalThreads;
+}
+
+// A path in the app's www folder (in the app bundle)
+- (NSString *)wwwAssetPath:(NSString *)path {
+    NSString *relative = path;
+    while ([relative hasPrefix:@"/"]) relative = [relative substringFromIndex:1];
+    return [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:[@"www" stringByAppendingPathComponent:relative]];
+}
+
+// The state of the scan layout buttons as JSON, for barkoderScanLayoutStateChangedEvent. The label is a decoder result
+// like the ones in the scanning results
+- (NSString *)scanLayoutStateToJson:(BarkoderScanLayoutState *)state {
+    id label = [NSNull null];
+    if (state.label) {
+        NSDictionary *results = [self barkoderResultsToJson:@[state.label] thumbnails:nil image:nil];
+        NSArray *decoderResults = results[@"decoderResults"];
+        if (decoderResults.count > 0) label = decoderResults[0];
+    }
+    NSDictionary *stateJson = @{
+        @"acceptState": @(state.acceptState),
+        @"canReset": @(state.canReset),
+        @"fieldsRead": @(state.fieldsRead),
+        @"fieldCount": @(state.fieldCount),
+        @"missing": state.missing ?: @[],
+        @"label": label
+    };
+    NSData *data = [NSJSONSerialization dataWithJSONObject:stateJson options:0 error:nil];
+    return data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}";
 }
 
 //MARK: BarkoderUtil
